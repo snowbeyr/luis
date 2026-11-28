@@ -303,7 +303,7 @@ try {
 
                 <div class="d-flex align-items-center gap-2">
                     <a href="cart.php" id="navbarCartLink" class="btn btn-warning btn-sm position-relative fw-semibold">
-                        ðŸ›’ Cart
+                        🛒 Cart
                         <?php
                         $cartCount = isset($_SESSION['cart']) ? count($_SESSION['cart']) : 0;
                         if ($cartCount > 0) {

@@ -473,9 +473,11 @@ $activeTab = (($_GET['tab'] ?? '') === 'exchange') ? 'exchange' : 'cancel';
 
         .details-box {
             width: 100%;
-            min-width: 130px;
+            min-width: 160px;
+            max-width: 280px;
             white-space: pre-wrap;
             word-wrap: break-word;
+            overflow-wrap: anywhere;
             font-size: 0.78rem !important;
         }
 
@@ -492,7 +494,8 @@ $activeTab = (($_GET['tab'] ?? '') === 'exchange') ? 'exchange' : 'cancel';
 
         .sticky-action {
             position: sticky;
-            right: 85px;
+            right: 92px;
+            min-width: 125px;
             background: #fff;
             z-index: 2;
             box-shadow: -2px 0 5px rgba(0,0,0,0.03);
@@ -501,6 +504,8 @@ $activeTab = (($_GET['tab'] ?? '') === 'exchange') ? 'exchange' : 'cancel';
         .sticky-emailer {
             position: sticky;
             right: 0;
+            width: 92px;
+            min-width: 92px;
             background: #fff;
             z-index: 2;
             box-shadow: -2px 0 5px rgba(0,0,0,0.03);
@@ -512,13 +517,15 @@ $activeTab = (($_GET['tab'] ?? '') === 'exchange') ? 'exchange' : 'cancel';
         }
 
         .thermal-preview {
-            width: 80mm;
+            width: 100%;
+            max-width: 80mm;
             margin: auto;
             padding: 10px;
             background: #fff;
             font-family: 'Courier New', Courier, monospace;
             border: 1px solid #eee;
             color: #000;
+            overflow-wrap: anywhere;
         }
 
         .line {
@@ -535,6 +542,18 @@ $activeTab = (($_GET['tab'] ?? '') === 'exchange') ? 'exchange' : 'cancel';
             border-radius: 10px;
         }
 
+        .sidebar-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.45);
+            z-index: 1035;
+        }
+
+        .sidebar-backdrop.show {
+            display: block;
+        }
+
         @media (max-width: 991.98px) {
             .sidebar {
                 transform: translateX(-100%);
@@ -545,21 +564,114 @@ $activeTab = (($_GET['tab'] ?? '') === 'exchange') ? 'exchange' : 'cancel';
             }
             .main {
                 margin-left: 0;
-                padding: 15px;
+                padding: 14px;
+            }
+            .sticky-action,
+            .sticky-emailer {
+                position: static;
+                right: auto;
+                min-width: auto;
+                width: auto;
+                box-shadow: none;
+            }
+            .nav-pills .nav-link {
+                margin-right: 0;
+            }
+        }
+
+        @media (max-width: 767.98px) {
+            .main {
+                padding: 10px;
+            }
+            .card-custom {
+                border-radius: 12px;
+            }
+            .request-table-wrap {
+                overflow-x: visible;
+            }
+            .request-table,
+            .request-table tbody,
+            .request-table tr,
+            .request-table td {
+                display: block;
+                width: 100%;
+            }
+            .request-table {
+                border-top: 0 !important;
+                white-space: normal !important;
+            }
+            .request-table thead {
+                display: none;
+            }
+            .request-table tbody tr.request-card-row {
+                background: #ffffff;
+                border: 1px solid #e2e8f0;
+                border-radius: 12px;
+                padding: 10px 14px;
+                margin-bottom: 14px;
+                box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+            }
+            .request-table tbody tr.empty-row td {
+                padding: 24px 12px;
+                border: 1px dashed #cbd5e1;
+                border-radius: 10px;
+            }
+            .request-table tbody td[data-label] {
+                display: flex;
+                justify-content: space-between;
+                align-items: flex-start;
+                gap: 12px;
+                text-align: right;
+                padding: 8px 0;
+                border-bottom: 1px dashed #e2e8f0;
+                white-space: normal;
+            }
+            .request-table tbody td[data-label]:last-child {
+                border-bottom: 0;
+                padding-bottom: 2px;
+            }
+            .request-table tbody td[data-label]::before {
+                content: attr(data-label);
+                font-weight: 700;
+                font-size: 0.72rem;
+                text-transform: uppercase;
+                letter-spacing: 0.03em;
+                color: #64748b;
+                text-align: left;
+                flex: 0 0 auto;
+                padding-top: 2px;
+            }
+            .request-table tbody td.mobile-stack-cell {
+                flex-direction: column;
+                align-items: stretch;
+                text-align: left;
+                gap: 6px;
+            }
+            .request-table tbody td.mobile-stack-cell .details-box {
+                max-width: 100%;
+                min-width: 0;
+            }
+            .request-table tbody td.mobile-stack-cell .d-flex.flex-column.gap-1 {
+                width: 100%;
+            }
+            .request-table tbody td.mobile-stack-cell form,
+            .request-table tbody td.mobile-stack-cell form button {
+                width: 100%;
             }
         }
     </style>
 </head>
 <body>
 
-<nav class="navbar navbar-dark bg-dark d-lg-none px-3">
+<nav class="navbar navbar-dark bg-dark d-lg-none px-3 sticky-top shadow-sm">
     <span class="navbar-brand fw-bold fs-6">
         <i class="bi bi-headset"></i> Admin Service Request
     </span>
-    <button class="btn btn-outline-light btn-sm" type="button" id="sidebarToggle">
+    <button class="btn btn-outline-light btn-sm" type="button" id="sidebarToggle" aria-label="Toggle navigation menu">
         <i class="bi bi-list fs-4"></i>
     </button>
 </nav>
+<div class="sidebar-backdrop" id="sidebarBackdrop"></div>
 
 <div class="sidebar" id="appSidebar">
     <h2>Admin<br>Dashboard</h2>
@@ -622,8 +734,8 @@ $activeTab = (($_GET['tab'] ?? '') === 'exchange') ? 'exchange' : 'cancel';
             
             <!-- CANCELLATIONS TAB -->
             <div class="tab-pane fade <?php echo ($activeTab === 'cancel') ? 'show active' : ''; ?>" id="cancel-pane" role="tabpanel">
-                <div class="table-responsive">
-                    <table class="table table-hover align-middle border-top text-nowrap">
+                <div class="table-responsive request-table-wrap">
+                    <table class="table table-hover align-middle border-top text-nowrap request-table">
                         <thead class="table-light">
                             <tr>
                                 <th>Order #</th>
@@ -640,24 +752,26 @@ $activeTab = (($_GET['tab'] ?? '') === 'exchange') ? 'exchange' : 'cancel';
                             <?php 
                             if(count($cancel_rows) == 0): 
                             ?>
-                                <tr><td colspan="8" class="text-center text-muted py-3">No cancellation requests found.</td></tr>
+                                <tr class="empty-row"><td colspan="8" class="text-center text-muted py-3">No cancellation requests found.</td></tr>
                             <?php endif; ?>
                             <?php foreach($cancel_rows as $row): 
                                 $pay_method = strtoupper(trim($row['payment_method'] ?? ''));
                             ?>
-                                <tr>
-                                    <td class="fw-bold text-primary">
+                                <tr class="request-card-row">
+                                    <td data-label="Order #" class="fw-bold text-primary">
                                         #<?php echo htmlspecialchars($row['order_number']); ?>
                                     </td>
-                                    <td><?php echo htmlspecialchars($row['account']); ?></td>
-                                    <td>
-                                        <span class="badge bg-dark"><?php echo $pay_method; ?></span>
-                                        <?php if(!empty($row['payment_scheme'])): ?>
-                                            <br><small class="text-muted"><?php echo htmlspecialchars($row['payment_scheme']); ?></small>
-                                        <?php endif; ?>
+                                    <td data-label="Account"><?php echo htmlspecialchars($row['account']); ?></td>
+                                    <td data-label="Payment Type">
+                                        <div>
+                                            <span class="badge bg-dark"><?php echo $pay_method; ?></span>
+                                            <?php if(!empty($row['payment_scheme'])): ?>
+                                                <br><small class="text-muted"><?php echo htmlspecialchars($row['payment_scheme']); ?></small>
+                                            <?php endif; ?>
+                                        </div>
                                     </td>
-                                    <td><span class="badge bg-secondary"><?php echo htmlspecialchars($row['reason']); ?></span></td>
-                                    <td class="small text-muted details-box" style="white-space: normal;">
+                                    <td data-label="Reason"><span class="badge bg-secondary text-wrap text-start"><?php echo htmlspecialchars($row['reason']); ?></span></td>
+                                    <td data-label="Comments" class="small text-muted details-box mobile-stack-cell" style="white-space: normal;">
                                         <?php 
                                         $details_text = $row['details'] ?: 'None';
                                         if (strpos($details_text, 'User Notes:') !== false) {
@@ -667,7 +781,7 @@ $activeTab = (($_GET['tab'] ?? '') === 'exchange') ? 'exchange' : 'cancel';
                                         echo htmlspecialchars($details_text); 
                                         ?>
                                     </td>
-                                    <td>
+                                    <td data-label="Status" class="mobile-stack-cell">
                                         <div class="d-flex flex-column gap-1 align-items-start">
                                             <div class="d-flex flex-wrap gap-1 align-items-center">
                                                 <span class="badge <?php 
@@ -740,7 +854,7 @@ $activeTab = (($_GET['tab'] ?? '') === 'exchange') ? 'exchange' : 'cancel';
                                             </a>
                                         </div>
                                     </td>
-                                    <td class="text-center sticky-action">
+                                    <td data-label="Action" class="text-center sticky-action mobile-stack-cell">
                                         <?php 
                                         $ord_status = strtolower($row['order_status'] ?? '');
                                         $req_status = $row['status'];
@@ -766,7 +880,7 @@ $activeTab = (($_GET['tab'] ?? '') === 'exchange') ? 'exchange' : 'cancel';
                                             <span class="text-muted small"><i class="bi bi-check-circle"></i> Handled</span>
                                         <?php endif; ?>
                                     </td>
-                                    <td class="text-center sticky-emailer">
+                                    <td data-label="Emailer" class="text-center sticky-emailer mobile-stack-cell">
                                         <form method="POST">
                                             <input type="hidden" name="ticket_id" value="<?php echo $row['id']; ?>">
                                             <?php 
@@ -861,8 +975,8 @@ $activeTab = (($_GET['tab'] ?? '') === 'exchange') ? 'exchange' : 'cancel';
 
             <!-- EXCHANGES & INQUIRIES TAB -->
             <div class="tab-pane fade <?php echo ($activeTab === 'exchange') ? 'show active' : ''; ?>" id="exchange-pane" role="tabpanel">
-                <div class="table-responsive">
-                    <table class="table table-hover align-middle border-top text-nowrap">
+                <div class="table-responsive request-table-wrap">
+                    <table class="table table-hover align-middle border-top text-nowrap request-table">
                         <thead class="table-light">
                             <tr>
                                 <th>Order #</th>
@@ -880,16 +994,16 @@ $activeTab = (($_GET['tab'] ?? '') === 'exchange') ? 'exchange' : 'cancel';
                             <?php 
                             if(count($exchange_rows) == 0): 
                             ?>
-                                <tr><td colspan="9" class="text-center text-muted py-3">No ticket requests found.</td></tr>
+                                <tr class="empty-row"><td colspan="9" class="text-center text-muted py-3">No ticket requests found.</td></tr>
                             <?php endif; ?>
                             <?php foreach($exchange_rows as $row): ?>
-                                <tr>
-                                    <td class="fw-bold text-primary">
+                                <tr class="request-card-row">
+                                    <td data-label="Order #" class="fw-bold text-primary">
                                         #<?php echo htmlspecialchars($row['order_number']); ?>
                                     </td>
-                                    <td><?php echo htmlspecialchars($row['account']); ?></td>
-                                    <td>
-                                        <div class="d-flex flex-column gap-1 align-items-start">
+                                    <td data-label="Account"><?php echo htmlspecialchars($row['account']); ?></td>
+                                    <td data-label="Type">
+                                        <div class="d-flex flex-column gap-1 align-items-end align-items-md-start">
                                             <span class="badge <?php echo ($row['request_type'] === 'others') ? 'bg-secondary' : 'bg-info text-dark'; ?>">
                                                 <?php echo strtoupper(htmlspecialchars($row['request_type'])); ?>
                                             </span>
@@ -914,7 +1028,7 @@ $activeTab = (($_GET['tab'] ?? '') === 'exchange') ? 'exchange' : 'cancel';
                                             </a>
                                         </div>
                                     </td>
-                                    <td>
+                                    <td data-label="Proof">
                                         <?php 
                                         $img_path = "";
                                         if(!empty($row['product_image'])) {
@@ -929,7 +1043,7 @@ $activeTab = (($_GET['tab'] ?? '') === 'exchange') ? 'exchange' : 'cancel';
                                             <span class="text-muted small italic"><i class="bi bi-image"></i> None</span>
                                         <?php endif; ?>
                                     </td>
-                                    <td>
+                                    <td data-label="Item to Replace" class="mobile-stack-cell">
                                         <div class="p-2 bg-light border text-dark rounded font-monospace details-box">
                                             <?php 
                                             $replace_text = (string)($row['item_to_replace'] ?? '');
@@ -938,7 +1052,7 @@ $activeTab = (($_GET['tab'] ?? '') === 'exchange') ? 'exchange' : 'cancel';
                                           ?>
                                         </div>
                                     </td>
-                                    <td>
+                                    <td data-label="Reason / Comments" class="mobile-stack-cell">
                                         <div class="p-2 bg-white border text-secondary rounded details-box">
                                             <strong>Reason:</strong> <?php echo htmlspecialchars($row['reason']); ?><br>
                                             <strong>Comment:</strong> 
@@ -952,7 +1066,7 @@ $activeTab = (($_GET['tab'] ?? '') === 'exchange') ? 'exchange' : 'cancel';
                                             ?>
                                         </div>
                                     </td>
-                                    <td>
+                                    <td data-label="Status" class="mobile-stack-cell">
                                         <div class="d-flex flex-column gap-1 align-items-start">
                                             <span class="badge <?php 
                                                 if ($row['status'] == 'Pending') echo 'bg-warning text-dark';
@@ -967,7 +1081,7 @@ $activeTab = (($_GET['tab'] ?? '') === 'exchange') ? 'exchange' : 'cancel';
                                             <?php endif; ?>
                                         </div>
                                     </td>
-                                    <td class="text-center sticky-action">
+                                    <td data-label="Action" class="text-center sticky-action mobile-stack-cell">
                                         <?php 
                                         $req_status = $row['status'];
                                         
@@ -983,7 +1097,7 @@ $activeTab = (($_GET['tab'] ?? '') === 'exchange') ? 'exchange' : 'cancel';
                                             <span class="text-muted small"><i class="bi bi-check-circle-fill text-primary"></i> Handled</span>
                                         <?php endif; ?>
                                     </td>
-                                    <td class="text-center sticky-emailer">
+                                    <td data-label="Emailer" class="text-center sticky-emailer mobile-stack-cell">
                                         <form method="POST">
                                             <input type="hidden" name="ticket_id" value="<?php echo $row['id']; ?>">
                                             <?php 
@@ -1045,7 +1159,7 @@ $activeTab = (($_GET['tab'] ?? '') === 'exchange') ? 'exchange' : 'cancel';
 
 <!-- RECEIPT MODAL -->
 <div class="modal fade" id="receiptModal" tabindex="-1">
-    <div class="modal-dialog">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
         <div class="modal-content">
             <div class="modal-header">
                 <h5 class="modal-title">Order Details</h5>
@@ -1150,15 +1264,35 @@ if ('scrollRestoration' in history) {
 
         const sidebarToggle = document.getElementById('sidebarToggle');
         const appSidebar = document.getElementById('appSidebar');
-        if(sidebarToggle && appSidebar) {
+        const sidebarBackdrop = document.getElementById('sidebarBackdrop');
+        if (sidebarToggle && appSidebar) {
+            const setSidebarOpen = (open) => {
+                appSidebar.classList.toggle('show', open);
+                if (sidebarBackdrop) {
+                    sidebarBackdrop.classList.toggle('show', open);
+                }
+            };
+
             sidebarToggle.addEventListener('click', function() {
-                appSidebar.classList.toggle('show');
+                setSidebarOpen(!appSidebar.classList.contains('show'));
             });
-            
+
+            if (sidebarBackdrop) {
+                sidebarBackdrop.addEventListener('click', function() {
+                    setSidebarOpen(false);
+                });
+            }
+
+            document.addEventListener('keydown', function(event) {
+                if (event.key === 'Escape') {
+                    setSidebarOpen(false);
+                }
+            });
+
             document.addEventListener('click', function(event) {
                 if (window.innerWidth < 992) {
                     if (!appSidebar.contains(event.target) && !sidebarToggle.contains(event.target)) {
-                        appSidebar.classList.remove('show');
+                        setSidebarOpen(false);
                     }
                 }
             });
