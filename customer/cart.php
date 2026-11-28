@@ -62,6 +62,9 @@ foreach ($cart as $item) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>My Shopping Cart</title>
+    <link rel="icon" type="image/jpeg" href="../assets/logo.jpg?v=20261128">
+    <link rel="shortcut icon" type="image/jpeg" href="../assets/logo.jpg?v=20261128">
+    <link rel="apple-touch-icon" href="../assets/logo.jpg?v=20261128">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
     <style>
@@ -118,7 +121,7 @@ foreach ($cart as $item) {
                 </div>
             </td>
             
-            <td>₱<?php echo number_format($item['price'] ?? 0, 2); ?></td>
+            <td>â‚±<?php echo number_format($item['price'] ?? 0, 2); ?></td>
             
             <td>
                 <form action="update_qty.php" method="POST" class="d-flex align-items-center">
@@ -136,7 +139,7 @@ foreach ($cart as $item) {
                 </form>
             </td>
             
-            <td class="fw-bold text-primary">₱<?php echo number_format(((float)($item['price'] ?? 0) * (int)($item['qty'] ?? 0)), 2); ?></td>
+            <td class="fw-bold text-primary">â‚±<?php echo number_format(((float)($item['price'] ?? 0) * (int)($item['qty'] ?? 0)), 2); ?></td>
             
             <td class="text-center">
                 <a href="removeCart.php?id=<?php echo $key; ?>" class="btn btn-sm btn-danger"><i class="bi bi-x"></i></a>
@@ -149,12 +152,12 @@ foreach ($cart as $item) {
 
             <div class="row justify-content-end mt-4">
                 <div class="col-12 col-md-6 col-lg-4 text-end">
-                    <h4 class="fs-5 fs-md-4">Order Total: <span class="text-primary">₱<?php echo number_format($total, 2); ?></span></h4>
+                    <h4 class="fs-5 fs-md-4">Order Total: <span class="text-primary">â‚±<?php echo number_format($total, 2); ?></span></h4>
                     <hr>
                     
                     <?php if ($total < 3000): ?>
                         <div class="alert alert-warning py-2 small text-start" role="alert">
-                            <i class="bi bi-exclamation-triangle-fill"></i> Minimum order requirement of ₱3,000.00 not met.
+                            <i class="bi bi-exclamation-triangle-fill"></i> Minimum order requirement of â‚±3,000.00 not met.
                         </div>
                     <?php endif; ?>
 

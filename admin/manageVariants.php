@@ -364,6 +364,9 @@ $variants_res = $stmt->fetchAll(PDO::FETCH_ASSOC);
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Manage Product Variants</title>
+    <link rel="icon" type="image/jpeg" href="../assets/logo.jpg?v=20261128">
+    <link rel="shortcut icon" type="image/jpeg" href="../assets/logo.jpg?v=20261128">
+    <link rel="apple-touch-icon" href="../assets/logo.jpg?v=20261128">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
     <style>
@@ -429,11 +432,11 @@ $variants_res = $stmt->fetchAll(PDO::FETCH_ASSOC);
                                 placeholder="Product details"></textarea>
                         </div>
                         <div class="mb-2">
-                            <label class="form-label small fw-bold">Cost Price (₱)</label>
+                            <label class="form-label small fw-bold">Cost Price (â‚±)</label>
                             <input type="number" name="cost_price" min="0" step="0.01" required class="form-control form-control-sm">
                         </div>
                         <div class="mb-2">
-                            <label class="form-label small fw-bold">Selling Price (₱)</label>
+                            <label class="form-label small fw-bold">Selling Price (â‚±)</label>
                             <input type="number" name="price" min="0" step="0.01" required class="form-control form-control-sm">
                         </div>
                         <div class="mb-2">
@@ -536,11 +539,11 @@ $variants_res = $stmt->fetchAll(PDO::FETCH_ASSOC);
                                             </td>
 
                                             <td class="text-secondary fw-bold">
-                                                ₱<?php echo number_format((float) $v['cost_price'], 2); ?>
+                                                â‚±<?php echo number_format((float) $v['cost_price'], 2); ?>
                                             </td>
 
                                             <td class="text-success fw-bold">
-                                                ₱<?php echo number_format((float) $v['price'], 2); ?>
+                                                â‚±<?php echo number_format((float) $v['price'], 2); ?>
                                             </td>
 
                                             <?php
@@ -622,12 +625,12 @@ $variants_res = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
                         <div class="row mb-2">
                             <div class="col-6">
-                                <label class="form-label small fw-bold">Cost Price (₱)</label>
+                                <label class="form-label small fw-bold">Cost Price (â‚±)</label>
                                 <input type="number" name="edit_cost_price" id="edit_cost_price" step="0.01"
                                     class="form-control" required>
                             </div>
                             <div class="col-6">
-                                <label class="form-label small fw-bold">Selling Price (₱)</label>
+                                <label class="form-label small fw-bold">Selling Price (â‚±)</label>
                                 <input type="number" name="edit_price" id="edit_price" step="0.01" class="form-control"
                                     required>
                             </div>

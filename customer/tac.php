@@ -5,6 +5,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Terms and Conditions | R. Taipan</title>
+    <link rel="icon" type="image/jpeg" href="../assets/logo.jpg?v=20261128">
+    <link rel="shortcut icon" type="image/jpeg" href="../assets/logo.jpg?v=20261128">
+    <link rel="apple-touch-icon" href="../assets/logo.jpg?v=20261128">
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
 
@@ -114,8 +117,8 @@
         <div class="policy-item">
             <b>2. Minimum Order.</b>
             <p>
-                Online orders must reach a minimum total of ₱3,000
-                to qualify for delivery. Orders below ₱3,000 are not
+                Online orders must reach a minimum total of â‚±3,000
+                to qualify for delivery. Orders below â‚±3,000 are not
                 eligible for delivery and must be collected through
                 store pickup.
             </p>
@@ -147,7 +150,7 @@
             </p>
 
             <p>
-                Orders amounting to ₱5,000 or above require either
+                Orders amounting to â‚±5,000 or above require either
                 full payment or a 50% down payment before the order
                 can be processed. For partial payments, the remaining
                 balance must be settled upon delivery.
@@ -376,13 +379,13 @@
 
             <ul>
                 <li>
-                    <b>Supabase</b> – Database hosting and data storage.
+                    <b>Supabase</b> â€“ Database hosting and data storage.
                 </li>
                 <li>
-                    <b>Render</b> – Website hosting and application deployment.
+                    <b>Render</b> â€“ Website hosting and application deployment.
                 </li>
                 <li>
-                    <b>Gmail/Google</b> – Email services for sending
+                    <b>Gmail/Google</b> â€“ Email services for sending
                     order confirmations, notifications, and other
                     transaction-related messages.
                 </li>

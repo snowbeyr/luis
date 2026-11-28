@@ -7,6 +7,9 @@ session_start();
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>About Us - R. Taipan Hardware Store</title>
+    <link rel="icon" type="image/jpeg" href="../assets/logo.jpg?v=20261128">
+    <link rel="shortcut icon" type="image/jpeg" href="../assets/logo.jpg?v=20261128">
+    <link rel="apple-touch-icon" href="../assets/logo.jpg?v=20261128">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
     <style>
@@ -135,7 +138,7 @@ session_start();
                 <strong>R. Taipan Construction Supply and Services, OPC</strong> was established in 2022 with a simple yet meaningful vision: to provide high-quality and affordable construction materials for every Filipino household and building project. Starting from its first branch located in Taytay, Rizal, the company steadily gained the trust and confidence of its valued customers through reliable products and dedicated service.
                 </p>
                 <p class="text-secondary">
-                    As the years progressed, the business continuously expanded its range of services and product offerings, from basic hardware tools to large-scale construction materials such as steel roofing, cement, paint, and industrial chemicals. Every nail, can of paint, and bag of cement that leaves the store reflects the company’s strong commitment to quality, customer satisfaction, and excellence in service.
+                    As the years progressed, the business continuously expanded its range of services and product offerings, from basic hardware tools to large-scale construction materials such as steel roofing, cement, paint, and industrial chemicals. Every nail, can of paint, and bag of cement that leaves the store reflects the companyâ€™s strong commitment to quality, customer satisfaction, and excellence in service.
                 </p>
             </div>
         </div>
@@ -178,7 +181,7 @@ session_start();
 <!-- FOOTER -->
 <footer class="py-4 mt-5 text-center">
     <div class="container">
-        <p class="mb-0">© 2026 R. Taipan Hardware Store. All Rights Reserved.</p>
+        <p class="mb-0">Â© 2026 R. Taipan Hardware Store. All Rights Reserved.</p>
     </div>
 </footer>
 

@@ -141,6 +141,9 @@ $inventory_query = $pdo->query($final_query_sql);
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Inventory Report | Management</title>
+    <link rel="icon" type="image/jpeg" href="../assets/logo.jpg?v=20261128">
+    <link rel="shortcut icon" type="image/jpeg" href="../assets/logo.jpg?v=20261128">
+    <link rel="apple-touch-icon" href="../assets/logo.jpg?v=20261128">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
     
@@ -384,7 +387,7 @@ $inventory_query = $pdo->query($final_query_sql);
                             <option value="archive_items" <?php echo ($filter_mode === 'archive_items') ? 'selected' : ''; ?>>Only Archive Items</option>
                             <option value="low_stocks" <?php echo ($filter_mode === 'low_stocks') ? 'selected' : ''; ?>>Only Low Stocks</option>
                             <option value="out_of_stocks" <?php echo ($filter_mode === 'out_of_stocks') ? 'selected' : ''; ?>>Only Out of Stocks</option>
-                            <option value="shared_stock" <?php echo ($filter_mode === 'shared_stock') ? 'selected' : ''; ?>>🔗 Only Linked / Shared Stock</option>
+                            <option value="shared_stock" <?php echo ($filter_mode === 'shared_stock') ? 'selected' : ''; ?>>ðŸ”— Only Linked / Shared Stock</option>
                         </select>
                     </div>
                     <div class="col-12 col-md-2">
@@ -459,7 +462,7 @@ $inventory_query = $pdo->query($final_query_sql);
                                             <?php endif; ?>
                                         </td>
                                         <td><?php echo $type_badge; ?></td>
-                                        <td class="fw-semibold" data-raw-price="<?php echo $row['price']; ?>">₱<?php echo number_format($row['price'], 2); ?></td>
+                                        <td class="fw-semibold" data-raw-price="<?php echo $row['price']; ?>">â‚±<?php echo number_format($row['price'], 2); ?></td>
                                         <td class="fw-bold">
                                             <?php echo $row['stock']; ?>
                                             <?php if (!empty($row['shared_source_id'])): ?>
@@ -563,7 +566,7 @@ function exportExcel() {
             // Tanggalin ang image cell (index 1)
             row.deleteCell(1);
             
-            // Hanapin ang price cell at gawing purong numero nang walang "₱" o sirang characters
+            // Hanapin ang price cell at gawing purong numero nang walang "â‚±" o sirang characters
             let priceCell = row.cells[3]; // Dahil nabura na ang image, lumipat ang index ng Price sa 3
             if (priceCell) {
                 let rawPrice = priceCell.getAttribute("data-raw-price");

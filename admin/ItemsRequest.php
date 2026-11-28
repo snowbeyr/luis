@@ -66,7 +66,7 @@ if (isset($_POST['send_email_update'])) {
                     <p>Your request to cancel <strong>Order #$order_number</strong> has been approved.</p>
                     <p>Your order is now cancelled and will no longer be processed for delivery.</p>
                     <p>
-                        <strong>Order Total:</strong> ₱" . number_format((float)$total_amount, 2) . "<br>
+                        <strong>Order Total:</strong> â‚±" . number_format((float)$total_amount, 2) . "<br>
                         <strong>Mode of Payment:</strong> " . htmlspecialchars($payment_method) . "<br>
                         <strong>Status:</strong> Approved
                     </p>
@@ -96,7 +96,7 @@ if (isset($_POST['send_email_update'])) {
             }
         } else {
             $raw_replace = !empty($ticket_data['item_to_replace']) ? (string)$ticket_data['item_to_replace'] : '';
-            $cleaned_replace = preg_replace('/\s*[—\-]+\s*Exchange Credit:[^\r\n]*/iu', ' — Same-Item Replacement', $raw_replace);
+            $cleaned_replace = preg_replace('/\s*[â€”\-]+\s*Exchange Credit:[^\r\n]*/iu', ' â€” Same-Item Replacement', $raw_replace);
             $item_to_replace_text = trim((string)$cleaned_replace) !== '' ? nl2br(htmlspecialchars(trim((string)$cleaned_replace))) : 'N/A';
 
             if ($current_status == 'Approved') {
@@ -137,9 +137,9 @@ if (isset($_POST['send_email_update'])) {
         if ($sendResult['success']) {
             $update_mail = $pdo->prepare("UPDATE customer_requests SET email_status = ? WHERE id = ?");
             $update_mail->execute([$current_status, $req_id]);
-            $_SESSION['msg'] = "🎉 Email notification successfully sent to $customer_name!";
+            $_SESSION['msg'] = "ðŸŽ‰ Email notification successfully sent to $customer_name!";
         } else {
-            $_SESSION['msg'] = "❌ Failed to send email: " . $sendResult['error'];
+            $_SESSION['msg'] = "âŒ Failed to send email: " . $sendResult['error'];
         }
     }
     
@@ -179,7 +179,7 @@ if (isset($_GET['id']) && isset($_GET['status'])) {
         header("Location: ItemsRequest.php" . $tabTarget);
         exit();
     }
-    $_SESSION['err'] = "❌ Invalid quick status update request.";
+    $_SESSION['err'] = "âŒ Invalid quick status update request.";
     header("Location: ItemsRequest.php?tab=cancel");
     exit();
 }
@@ -297,7 +297,7 @@ if (isset($_POST['submit_refund'])) {
                 <p>Good day!</p>
                 <p>We would like to inform you that your refund for Order Number <strong>#$order_number</strong> has been sent via <strong>$payment_method</strong></p>
                 <p>
-                    <strong>Refund Amount:</strong> ₱" . number_format((float)$ref_amount, 2) . "<br>
+                    <strong>Refund Amount:</strong> â‚±" . number_format((float)$ref_amount, 2) . "<br>
                     <strong>Reference Number:</strong> " . htmlspecialchars($ref_no) . "<br>
                 </p>
                 $proofImgTag
@@ -309,13 +309,13 @@ if (isset($_POST['submit_refund'])) {
             $sendResult = sendCustomerRequestEmail($customer_email, $customer_name, $emailSubject, $emailBody);
 
             if ($sendResult['success']) {
-                $_SESSION['msg'] = "🎉 Refund receipt uploaded to Google Drive, email successfully sent, and ticket marked as Completed!";
+                $_SESSION['msg'] = "ðŸŽ‰ Refund receipt uploaded to Google Drive, email successfully sent, and ticket marked as Completed!";
             } else {
-                $_SESSION['msg'] = "⚠️ Refund receipt saved to Google Drive and completed, but failed to send email: " . $sendResult['error'];
+                $_SESSION['msg'] = "âš ï¸ Refund receipt saved to Google Drive and completed, but failed to send email: " . $sendResult['error'];
             }
         }
     } else {
-        $_SESSION['msg'] = "❌ Please upload a valid image for the refund receipt.";
+        $_SESSION['msg'] = "âŒ Please upload a valid image for the refund receipt.";
     }
 
     header("Location: ItemsRequest.php?tab=cancel");
@@ -359,6 +359,9 @@ $activeTab = (($_GET['tab'] ?? '') === 'exchange') ? 'exchange' : 'cancel';
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin | Items Request Management</title>
+    <link rel="icon" type="image/jpeg" href="../assets/logo.jpg?v=20261128">
+    <link rel="shortcut icon" type="image/jpeg" href="../assets/logo.jpg?v=20261128">
+    <link rel="apple-touch-icon" href="../assets/logo.jpg?v=20261128">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
     
@@ -693,7 +696,7 @@ $activeTab = (($_GET['tab'] ?? '') === 'exchange') ? 'exchange' : 'cancel';
                                             ?>
                                                 <small class="text-muted" style="white-space: normal;">
                                                     <?php if ($procBy !== '') echo 'By ' . htmlspecialchars($procBy); ?>
-                                                    <?php if ($decisionTimeInfo) echo ($procBy !== '' ? ' • ' : '') . htmlspecialchars($decisionTimeInfo['full']); ?>
+                                                    <?php if ($decisionTimeInfo) echo ($procBy !== '' ? ' â€¢ ' : '') . htmlspecialchars($decisionTimeInfo['full']); ?>
                                                 </small>
                                             <?php endif; ?>
                                             <?php
@@ -930,7 +933,7 @@ $activeTab = (($_GET['tab'] ?? '') === 'exchange') ? 'exchange' : 'cancel';
                                         <div class="p-2 bg-light border text-dark rounded font-monospace details-box">
                                             <?php 
                                             $replace_text = (string)($row['item_to_replace'] ?? '');
-                                            $replace_text = (string)preg_replace('/\s*[—\-]+\s*Exchange Credit:[^\r\n]*/iu', ' — Same-Item Replacement', $replace_text);
+                                            $replace_text = (string)preg_replace('/\s*[â€”\-]+\s*Exchange Credit:[^\r\n]*/iu', ' â€” Same-Item Replacement', $replace_text);
                                             echo !empty(trim($replace_text)) ? nl2br(htmlspecialchars(trim($replace_text))) : '<span class="text-muted italic">N/A</span>'; 
                                           ?>
                                         </div>
@@ -1210,7 +1213,7 @@ function extractReferenceNumber(text) {
                     .replace(/\b\d{1,2}[\/\.-]\d{1,2}[\/\.-]\d{2,4}.*$/i, '')
                     .trim();
                 let nextClean = cleanNext.replace(/[^A-Za-z0-9]/g, '');
-                if (/^(?:Amount|PHP|₱|Date|Time|Sent|To|From|Fee)/i.test(nextLine)) break;
+                if (/^(?:Amount|PHP|â‚±|Date|Time|Sent|To|From|Fee)/i.test(nextLine)) break;
                 if (nextClean.length >= 8 && nextClean.length <= 30 && !isPhone(cleanNext)) {
                     return nextClean;
                 }
@@ -1318,18 +1321,18 @@ async function processRefundOCR(fileInput, rowId) {
             refInput.value = detectedRef;
             statusBox.classList.remove('alert-info', 'alert-danger', 'alert-warning');
             statusBox.classList.add('alert-success');
-            statusText.innerHTML = `✓ Reference Number successfully detected: <b>${escapeRefundOcrHtml(detectedRef)}</b>`;
+            statusText.innerHTML = `âœ“ Reference Number successfully detected: <b>${escapeRefundOcrHtml(detectedRef)}</b>`;
         } else {
             statusBox.classList.remove('alert-info', 'alert-success', 'alert-danger');
             statusBox.classList.add('alert-warning');
-            statusText.innerHTML = '⚠️ Reference number not automatically detected. Please type it manually.';
+            statusText.innerHTML = 'âš ï¸ Reference number not automatically detected. Please type it manually.';
         }
 
     } catch (error) {
         console.error("Refund OCR Error:", error);
         statusBox.classList.remove('alert-info', 'alert-success', 'alert-danger');
         statusBox.classList.add('alert-warning');
-        statusText.innerHTML = '⚠️ OCR scanning failed. Please enter the reference number manually.';
+        statusText.innerHTML = 'âš ï¸ OCR scanning failed. Please enter the reference number manually.';
     }
 }
 
@@ -1356,7 +1359,7 @@ function viewReceipt(data) {
         itemsHtml += `
             <tr>
                 <td>${item.name || item.product_name || 'Item'} (x${qty})</td>
-                <td align="right">₱${subtotal.toFixed(2)}</td>
+                <td align="right">â‚±${subtotal.toFixed(2)}</td>
             </tr>
         `;
     });
@@ -1371,7 +1374,7 @@ function viewReceipt(data) {
         paymentBreakdownHtml = `
             <div class="d-flex justify-content-between small fw-bold mb-2">
                 <span>TOTAL AMOUNT:</span>
-                <span>₱${totalAmt.toFixed(2)}</span>
+                <span>â‚±${totalAmt.toFixed(2)}</span>
             </div>
             <div class="text-muted small">
                 Cash on Delivery (Pay upon delivery)
@@ -1385,16 +1388,16 @@ function viewReceipt(data) {
         paymentBreakdownHtml = `
             <div class="d-flex justify-content-between small fw-bold mb-1">
                 <span>TOTAL AMOUNT:</span>
-                <span>₱${totalAmt.toFixed(2)}</span>
+                <span>â‚±${totalAmt.toFixed(2)}</span>
             </div>
             <div class="d-flex justify-content-between small text-success fw-bold mb-1">
                 <span>PAID VIA ${paymentMethodName}:</span>
-                <span>₱${downpayment.toFixed(2)}</span>
+                <span>â‚±${downpayment.toFixed(2)}</span>
             </div>
             <div class="line"></div>
             <div class="d-flex justify-content-between small fw-bold text-danger">
                 <span>PAY UPON DELIVERY:</span>
-                <span>₱${balance.toFixed(2)}</span>
+                <span>â‚±${balance.toFixed(2)}</span>
             </div>
         `;
     }
@@ -1405,11 +1408,11 @@ function viewReceipt(data) {
         paymentBreakdownHtml = `
             <div class="d-flex justify-content-between small fw-bold mb-1">
                 <span>TOTAL AMOUNT:</span>
-                <span>₱${totalAmt.toFixed(2)}</span>
+                <span>â‚±${totalAmt.toFixed(2)}</span>
             </div>
             <div class="d-flex justify-content-between small text-success fw-bold mb-1">
                 <span>PAID VIA ${paymentMethodName}:</span>
-                <span>₱${paidAmount.toFixed(2)}</span>
+                <span>â‚±${paidAmount.toFixed(2)}</span>
             </div>
         `;
 
@@ -1425,7 +1428,7 @@ function viewReceipt(data) {
         paymentBreakdownHtml = `
             <div class="d-flex justify-content-between small fw-bold">
                 <span>TOTAL AMOUNT:</span>
-                <span>₱${totalAmt.toFixed(2)}</span>
+                <span>â‚±${totalAmt.toFixed(2)}</span>
             </div>
         `;
     }

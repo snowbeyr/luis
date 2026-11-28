@@ -110,13 +110,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['change_password'])) {
         $message = "Password must be at least 8 characters long.";
         $msg_type = "danger";
     } elseif (!preg_match('/[A-Z]/', $new_password)) {
-        $message = "Password must contain at least 1 uppercase letter (A–Z).";
+        $message = "Password must contain at least 1 uppercase letter (Aâ€“Z).";
         $msg_type = "danger";
     } elseif (!preg_match('/[a-z]/', $new_password)) {
-        $message = "Password must contain at least 1 lowercase letter (a–z).";
+        $message = "Password must contain at least 1 lowercase letter (aâ€“z).";
         $msg_type = "danger";
     } elseif (!preg_match('/[0-9]/', $new_password)) {
-        $message = "Password must contain at least 1 number (0–9).";
+        $message = "Password must contain at least 1 number (0â€“9).";
         $msg_type = "danger";
     } elseif (!preg_match('/[\W_]/', $new_password)) {
         $message = "Password must contain at least 1 special character (!@#$%^&*).";
@@ -176,6 +176,9 @@ $display_name = !empty($user['fullname']) ? $user['fullname'] : $user['username'
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>My Profile | Cashier Dashboard</title>
+    <link rel="icon" type="image/jpeg" href="../assets/logo.jpg?v=20261128">
+    <link rel="shortcut icon" type="image/jpeg" href="../assets/logo.jpg?v=20261128">
+    <link rel="apple-touch-icon" href="../assets/logo.jpg?v=20261128">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
     <style>
@@ -273,7 +276,7 @@ $display_name = !empty($user['fullname']) ? $user['fullname'] : $user['username'
         }
 
         .password-checklist li::before {
-            content: "•";
+            content: "â€¢";
             font-size: 1.1rem;
             line-height: 1;
         }
@@ -284,7 +287,7 @@ $display_name = !empty($user['fullname']) ? $user['fullname'] : $user['username'
         }
 
         .password-checklist li.valid::before {
-            content: "✓";
+            content: "âœ“";
         }
 
         .password-checklist li.invalid {
@@ -292,7 +295,7 @@ $display_name = !empty($user['fullname']) ? $user['fullname'] : $user['username'
         }
 
         .password-checklist li.invalid::before {
-            content: "✕";
+            content: "âœ•";
         }
 
         .profile-container .form-control {
@@ -418,9 +421,9 @@ $display_name = !empty($user['fullname']) ? $user['fullname'] : $user['username'
                             <!-- Real-time Checklist Validation (identical to customer profile) -->
                             <ul class="password-checklist mt-2" id="newPasswordChecklist">
                                 <li id="pwLenReq">At least 8 characters</li>
-                                <li id="pwUpperReq">At least 1 uppercase letter (A–Z)</li>
-                                <li id="pwLowerReq">At least 1 lowercase letter (a–z)</li>
-                                <li id="pwNumReq">At least 1 number (0–9)</li>
+                                <li id="pwUpperReq">At least 1 uppercase letter (Aâ€“Z)</li>
+                                <li id="pwLowerReq">At least 1 lowercase letter (aâ€“z)</li>
+                                <li id="pwNumReq">At least 1 number (0â€“9)</li>
                                 <li id="pwSpecReq">At least 1 special character (!@#$%^&*)</li>
                                 <li id="pwSpaceReq">No spaces allowed</li>
                             </ul>
@@ -588,10 +591,10 @@ $display_name = !empty($user['fullname']) ? $user['fullname'] : $user['username'
                 matchEl.textContent = '';
                 matchEl.className = 'small mt-1 text-white-50';
             } else if (confirmPwInput.value === newPwInput.value) {
-                matchEl.textContent = '✓ Passwords match';
+                matchEl.textContent = 'âœ“ Passwords match';
                 matchEl.className = 'small mt-1 text-success fw-semibold';
             } else {
-                matchEl.textContent = '✕ Passwords do not match';
+                matchEl.textContent = 'âœ• Passwords do not match';
                 matchEl.className = 'small mt-1 text-danger fw-semibold';
             }
         }

@@ -348,13 +348,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['submit_request'])) {
     $user_comments = trim($_POST['details'] ?? '');
 
     if ($order_id === '' || !ctype_digit($order_id) || $email === '') {
-        $message = "❌ Invalid Order ID or Email address.";
+        $message = "âŒ Invalid Order ID or Email address.";
         $message_type = "danger";
     } elseif (!in_array($request_type, ['cancel', 'exchange', 'return', 'others'], true)) {
-        $message = "❌ Invalid request type selected.";
+        $message = "âŒ Invalid request type selected.";
         $message_type = "danger";
     } elseif ($reason === '') {
-        $message = "❌ Please select a reason for your request.";
+        $message = "âŒ Please select a reason for your request.";
         $message_type = "danger";
     } else {
         $order_id_int = (int)$order_id;
@@ -399,7 +399,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['submit_request'])) {
 
             if (!$v_data) {
                 $pdo->rollBack();
-                $message = "❌ Verification error. Order not found for that email.";
+                $message = "âŒ Verification error. Order not found for that email.";
                 $message_type = "danger";
             } else {
                 $v_status = normalizeCancellationOrderStatus($v_data['status'] ?? '');
@@ -425,27 +425,27 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['submit_request'])) {
                     $pdo->rollBack();
                     $exType = strtoupper($existing_pending['request_type'] ?? 'REQUEST');
                     $exStat = strtoupper($existing_pending['status'] ?? 'PENDING');
-                    $message = "❌ Submission Blocked: Order #{$order_id_int} already has an active {$exType} request (Status: {$exStat}). Duplicate requests are not allowed.";
+                    $message = "âŒ Submission Blocked: Order #{$order_id_int} already has an active {$exType} request (Status: {$exStat}). Duplicate requests are not allowed.";
                     $message_type = "danger";
                 } elseif ($v_status === 'cancelled' || $v_status === 'declined') {
                     $pdo->rollBack();
-                    $message = "❌ Cancellation is no longer available. Order #{$order_id_int} has already been " . strtoupper($v_status) . ".";
+                    $message = "âŒ Cancellation is no longer available. Order #{$order_id_int} has already been " . strtoupper($v_status) . ".";
                     $message_type = "danger";
                 } elseif ($request_type === 'cancel' && $v_status === 'delivered') {
                     $pdo->rollBack();
-                    $message = "❌ Cancellation is no longer available because Order #{$order_id_int} has already been DELIVERED. For delivery problems or wrong/damaged items, please confirm receipt and use the Return / Exchange or delivery dispute process.";
+                    $message = "âŒ Cancellation is no longer available because Order #{$order_id_int} has already been DELIVERED. For delivery problems or wrong/damaged items, please confirm receipt and use the Return / Exchange or delivery dispute process.";
                     $message_type = "danger";
                 } elseif ($request_type === 'cancel' && $v_status === 'out_for_delivery') {
                     $pdo->rollBack();
-                    $message = "❌ Cancellation is no longer available because Order #{$order_id_int} is already OUT FOR DELIVERY.";
+                    $message = "âŒ Cancellation is no longer available because Order #{$order_id_int} is already OUT FOR DELIVERY.";
                     $message_type = "danger";
                 } elseif ($request_type === 'cancel' && $v_status === 'completed') {
                     $pdo->rollBack();
-                    $message = "❌ Cancellation is no longer available because Order #{$order_id_int} has already been COMPLETED. You may submit a Return / Exchange request on the same day the order was received if eligible.";
+                    $message = "âŒ Cancellation is no longer available because Order #{$order_id_int} has already been COMPLETED. You may submit a Return / Exchange request on the same day the order was received if eligible.";
                     $message_type = "danger";
                 } elseif ($request_type === 'exchange' && $v_status !== 'completed') {
                     $pdo->rollBack();
-                    $message = "❌ Cannot request exchange. Item Exchange is only allowed for COMPLETED orders.";
+                    $message = "âŒ Cannot request exchange. Item Exchange is only allowed for COMPLETED orders.";
                     $message_type = "danger";
                 } elseif ($request_type === 'exchange' && !isOrderEligibleForSameDayExchange((function () use ($pdo, $v_data) {
                     $tmpExHydrate = [$v_data];
@@ -453,11 +453,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['submit_request'])) {
                     return $tmpExHydrate[0];
                 })())) {
                     $pdo->rollBack();
-                    $message = "❌ Return / Exchange is no longer valid. Same-item exchange requests are only allowed within the exact same day the order was received.";
+                    $message = "âŒ Return / Exchange is no longer valid. Same-item exchange requests are only allowed within the exact same day the order was received.";
                     $message_type = "danger";
                 } elseif ($request_type !== 'cancel' && in_array($v_status, ['out_for_delivery', 'delivered'], true)) {
                     $pdo->rollBack();
-                    $message = "❌ Submitting requests for this order status is locked.";
+                    $message = "âŒ Submitting requests for this order status is locked.";
                     $message_type = "danger";
                 } elseif ($request_type === 'cancel') {
                     // Determine Customer ID if signed in or registered
@@ -589,7 +589,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['submit_request'])) {
                         $message_type = "success";
                     } else {
                         $pdo->rollBack();
-                        $message = "❌ Cancellation is not permitted for the current order status (" . strtoupper($v_data['status']) . ").";
+                        $message = "âŒ Cancellation is not permitted for the current order status (" . strtoupper($v_data['status']) . ").";
                         $message_type = "danger";
                     }
                 } else {
@@ -642,14 +642,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['submit_request'])) {
 
                         if (!$is_valid_qty) {
                             $pdo->rollBack();
-                            $message = "❌ Security Error: The quantity of items requested for exchange is invalid or exceeds your original order.";
+                            $message = "âŒ Security Error: The quantity of items requested for exchange is invalid or exceeds your original order.";
                             $message_type = "danger";
                         } else {
                             $readable_items_list = "";
                             for ($i = 0; $i < count($exchange_items); $i++) {
                                 $item_name = $exchange_items[$i];
                                 $item_qty = intval($exchange_qtys[$i] ?? 1);
-                                $readable_items_list .= "• {$item_name} (Qty: {$item_qty}x) — Same-Item Replacement\n";
+                                $readable_items_list .= "â€¢ {$item_name} (Qty: {$item_qty}x) â€” Same-Item Replacement\n";
                             }
 
                             $stmt_ins = $pdo->prepare("
@@ -670,11 +670,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['submit_request'])) {
 
                             if ($ins) {
                                 $pdo->commit();
-                                $message = "🎉 Your ticket request (" . strtoupper($request_type) . ") has been submitted successfully! Admin will review it.";
+                                $message = "ðŸŽ‰ Your ticket request (" . strtoupper($request_type) . ") has been submitted successfully! Admin will review it.";
                                 $message_type = "success";
                             } else {
                                 $pdo->rollBack();
-                                $message = "❌ Failed to submit request. Please try again.";
+                                $message = "âŒ Failed to submit request. Please try again.";
                                 $message_type = "danger";
                             }
                         }
@@ -696,11 +696,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['submit_request'])) {
 
                         if ($ins) {
                             $pdo->commit();
-                            $message = "🎉 Your ticket request (" . strtoupper($request_type) . ") has been submitted successfully! Admin will review it.";
+                            $message = "ðŸŽ‰ Your ticket request (" . strtoupper($request_type) . ") has been submitted successfully! Admin will review it.";
                             $message_type = "success";
                         } else {
                             $pdo->rollBack();
-                            $message = "❌ Failed to submit request. Please try again.";
+                            $message = "âŒ Failed to submit request. Please try again.";
                             $message_type = "danger";
                         }
                     }
@@ -711,7 +711,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['submit_request'])) {
                 $pdo->rollBack();
             }
             error_log("Customer service submit error: " . $e->getMessage());
-            $message = "❌ Failed to process request: " . htmlspecialchars($e->getMessage());
+            $message = "âŒ Failed to process request: " . htmlspecialchars($e->getMessage());
             $message_type = "danger";
         }
     }
@@ -723,6 +723,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['submit_request'])) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Customer Service Help Center</title>
+    <link rel="icon" type="image/jpeg" href="../assets/logo.jpg?v=20261128">
+    <link rel="shortcut icon" type="image/jpeg" href="../assets/logo.jpg?v=20261128">
+    <link rel="apple-touch-icon" href="../assets/logo.jpg?v=20261128">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
     <style>
@@ -858,7 +861,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['submit_request'])) {
                                 <div id="exchangeItemsContainer"></div>
 
                                 <div class="alert alert-warning small mb-0 mt-3">
-                                    ℹ️ <strong>Same-Item Replacement Only (No Cash Refund):</strong> Approved exchange requests will replace the selected item(s) with a brand-new unit of the exact same item. Money refunds or replacements with a different item are not permitted.
+                                    â„¹ï¸ <strong>Same-Item Replacement Only (No Cash Refund):</strong> Approved exchange requests will replace the selected item(s) with a brand-new unit of the exact same item. Money refunds or replacements with a different item are not permitted.
                                 </div>
                             </div>
 
@@ -978,7 +981,7 @@ function renderLiveReceiptPreview() {
         itemsHtml += `
             <tr>
                 <td>${item.product_name} (x${qty})</td>
-                <td align="right">₱${subtotal.toFixed(2)}</td>
+                <td align="right">â‚±${subtotal.toFixed(2)}</td>
             </tr>
         `;
     });
@@ -994,7 +997,7 @@ function renderLiveReceiptPreview() {
         paymentBreakdownHtml = `
             <div class="d-flex justify-content-between small fw-bold mb-2">
                 <span>TOTAL AMOUNT:</span>
-                <span>₱${totalAmt.toFixed(2)}</span>
+                <span>â‚±${totalAmt.toFixed(2)}</span>
             </div>
             <div class="text-muted small">
                 Cash on Delivery (Pay upon delivery)
@@ -1008,16 +1011,16 @@ function renderLiveReceiptPreview() {
         paymentBreakdownHtml = `
             <div class="d-flex justify-content-between small fw-bold mb-1">
                 <span>TOTAL AMOUNT:</span>
-                <span>₱${totalAmt.toFixed(2)}</span>
+                <span>â‚±${totalAmt.toFixed(2)}</span>
             </div>
             <div class="d-flex justify-content-between small text-success fw-bold mb-1">
                 <span>PAID VIA ${paymentMethodName}:</span>
-                <span>₱${downpayment.toFixed(2)}</span>
+                <span>â‚±${downpayment.toFixed(2)}</span>
             </div>
             <div class="line"></div>
             <div class="d-flex justify-content-between small fw-bold text-danger">
                 <span>PAY UPON DELIVERY:</span>
-                <span>₱${balance.toFixed(2)}</span>
+                <span>â‚±${balance.toFixed(2)}</span>
             </div>
         `;
     }
@@ -1027,11 +1030,11 @@ function renderLiveReceiptPreview() {
         paymentBreakdownHtml = `
             <div class="d-flex justify-content-between small fw-bold mb-1">
                 <span>TOTAL AMOUNT:</span>
-                <span>₱${totalAmt.toFixed(2)}</span>
+                <span>â‚±${totalAmt.toFixed(2)}</span>
             </div>
             <div class="d-flex justify-content-between small text-success fw-bold mb-1">
                 <span>PAID VIA ${paymentMethodName}:</span>
-                <span>₱${paidAmount.toFixed(2)}</span>
+                <span>â‚±${paidAmount.toFixed(2)}</span>
             </div>
         `;
 
@@ -1047,7 +1050,7 @@ function renderLiveReceiptPreview() {
         paymentBreakdownHtml = `
             <div class="d-flex justify-content-between small fw-bold">
                 <span>TOTAL AMOUNT:</span>
-                <span>₱${totalAmt.toFixed(2)}</span>
+                <span>â‚±${totalAmt.toFixed(2)}</span>
             </div>
         `;
     }
@@ -1138,7 +1141,7 @@ function handleFormTypeSetup(status) {
         formFieldsContainer.classList.add('d-none');
 
         errorWrapper.classList.remove('d-none');
-        errorWrapper.innerHTML = `⚠️ <strong>Pending Request Exists:</strong> Order #${currentOrderInfo.id} already has an active <strong>${currentOrderInfo.pending_req_type}</strong> request under review by the admin. You cannot submit another request until it is processed.`;
+        errorWrapper.innerHTML = `âš ï¸ <strong>Pending Request Exists:</strong> Order #${currentOrderInfo.id} already has an active <strong>${currentOrderInfo.pending_req_type}</strong> request under review by the admin. You cannot submit another request until it is processed.`;
         return;
     }
 
@@ -1155,7 +1158,7 @@ function handleFormTypeSetup(status) {
         formFieldsContainer.classList.add('d-none');
         
         errorWrapper.classList.remove('d-none');
-        errorWrapper.innerHTML = `⚠️ <strong>Cancellation Not Available:</strong> This order has already been <strong>${currentStatus.toUpperCase()}</strong> or has an approved cancellation request. Submitting a new ticket is disabled.`;
+        errorWrapper.innerHTML = `âš ï¸ <strong>Cancellation Not Available:</strong> This order has already been <strong>${currentStatus.toUpperCase()}</strong> or has an approved cancellation request. Submitting a new ticket is disabled.`;
     }
 
     // 3. Policy banners for cancellable statuses (Placed/Pending, Approved, Preparing)
@@ -1191,10 +1194,10 @@ function handleFormTypeSetup(status) {
         
         if (currentStatus === 'out_for_delivery') {
             errorWrapper.classList.remove('d-none');
-            errorWrapper.innerHTML = `ℹ️ <strong>Cancellation Unavailable:</strong> Your order is already <strong>OUT FOR DELIVERY</strong>. Cancellation is no longer available.`;
+            errorWrapper.innerHTML = `â„¹ï¸ <strong>Cancellation Unavailable:</strong> Your order is already <strong>OUT FOR DELIVERY</strong>. Cancellation is no longer available.`;
         } else if (currentStatus === 'delivered') {
             errorWrapper.classList.remove('d-none');
-            errorWrapper.innerHTML = `ℹ️ <strong>Cancellation Unavailable:</strong> This order has already been <strong>DELIVERED</strong>. For delivery issues or damaged/missing items, please confirm <strong>Order Received</strong> in My Purchases and submit a <strong>Return / Exchange</strong> or Customer Service dispute instead.`;
+            errorWrapper.innerHTML = `â„¹ï¸ <strong>Cancellation Unavailable:</strong> This order has already been <strong>DELIVERED</strong>. For delivery issues or damaged/missing items, please confirm <strong>Order Received</strong> in My Purchases and submit a <strong>Return / Exchange</strong> or Customer Service dispute instead.`;
         }
     }
 
@@ -1217,14 +1220,14 @@ function handleFormTypeSetup(status) {
             formFieldsContainer.classList.add('d-none');
 
             errorWrapper.classList.remove('d-none');
-            errorWrapper.innerHTML = `⚠️ <strong>Notice:</strong> Regular cancellation is not allowed for completed orders, and same-item exchange requests are strictly allowed only within the <strong>same day the order was received</strong>.`;
+            errorWrapper.innerHTML = `âš ï¸ <strong>Notice:</strong> Regular cancellation is not allowed for completed orders, and same-item exchange requests are strictly allowed only within the <strong>same day the order was received</strong>.`;
         } else {
             reqExchange.disabled = false;
             lblExchange.classList.remove('disabled', 'btn-outline-secondary');
             lblExchange.classList.add('btn-outline-primary');
             reqExchange.checked = true;
             errorWrapper.classList.remove('d-none');
-            errorWrapper.innerHTML = `ℹ️ <strong>Completed Order:</strong> Regular cancellation is no longer available, but you may request a same-item exchange today (same day received).`;
+            errorWrapper.innerHTML = `â„¹ï¸ <strong>Completed Order:</strong> Regular cancellation is no longer available, but you may request a same-item exchange today (same day received).`;
         }
     } else {
         reqExchange.disabled = true;
@@ -1461,14 +1464,14 @@ function addExchangeItemRow(isFirstRow = false) {
             return;
         }
         const qty = parseInt(qtyInput.value) || 1;
-        creditAmt.textContent = `${val} × ${qty} unit${qty > 1 ? 's' : ''}`;
+        creditAmt.textContent = `${val} Ã— ${qty} unit${qty > 1 ? 's' : ''}`;
         creditBox.classList.remove('d-none');
     }
 
     verifiedItemsData.forEach(item => {
         const option = document.createElement('option');
         option.value = item.product_name;
-        option.textContent = `${item.product_name} (Bought @ ₱${parseFloat(item.price || 0).toFixed(2)} - Max Qty: ${parseInt(item.qty) || 0})`;
+        option.textContent = `${item.product_name} (Bought @ â‚±${parseFloat(item.price || 0).toFixed(2)} - Max Qty: ${parseInt(item.qty) || 0})`;
         option.dataset.maxQty = parseInt(item.qty) || 0;
         selectEl.appendChild(option);
     });

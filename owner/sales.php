@@ -96,6 +96,9 @@ usort($sales_ledger_data, fn($a, $b) => strtotime($b['date']) - strtotime($a['da
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sales Report</title>
+    <link rel="icon" type="image/jpeg" href="../assets/logo.jpg?v=20261128">
+    <link rel="shortcut icon" type="image/jpeg" href="../assets/logo.jpg?v=20261128">
+    <link rel="apple-touch-icon" href="../assets/logo.jpg?v=20261128">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
     <style>
@@ -259,7 +262,7 @@ body{
         <div class="col-12 col-sm-6 col-md-4 col-lg-3">
             <div class="card card-counter bg-white p-3 border-start border-primary border-4 h-100">
                 <div class="text-muted small fw-bold text-uppercase">Total Sales</div>
-                <div class="fs-4 fw-bold text-primary mt-1">₱<?=number_format($grand_total_sales, 2)?></div>
+                <div class="fs-4 fw-bold text-primary mt-1">â‚±<?=number_format($grand_total_sales, 2)?></div>
             </div>
         </div>
     </div>
@@ -287,7 +290,7 @@ body{
                             <td>#<?=$row['id']?></td>
                             <td><?=htmlspecialchars($row['customer'])?></td>
                             <td><?=$row['type']?></td>
-                            <td>₱<?=number_format($row['sales'], 2)?></td>
+                            <td>â‚±<?=number_format($row['sales'], 2)?></td>
                             <td><?=date('M d, Y h:i A', strtotime($row['date']))?></td>
                         </tr>
                         <?php } ?>

@@ -52,6 +52,9 @@ function renderHistoryOrderStatusBadge(?string $status): string {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Transaction History | Owner Panel</title>
+    <link rel="icon" type="image/jpeg" href="../assets/logo.jpg?v=20261128">
+    <link rel="shortcut icon" type="image/jpeg" href="../assets/logo.jpg?v=20261128">
+    <link rel="apple-touch-icon" href="../assets/logo.jpg?v=20261128">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
     <style>
@@ -266,7 +269,7 @@ body{
                                     <td class="ps-4 fw-bold">#<?php echo $row['id']; ?></td>
                                     <td class="text-muted small"><?php echo htmlspecialchars($row['email'] ?? 'N/A'); ?></td>
                                     <td><?php echo htmlspecialchars($row['fullname'] . " " . $row['surname']); ?></td>
-                                    <td class="fw-bold text-success">₱<?php echo number_format($row['total_amount'], 2); ?></td>
+                                    <td class="fw-bold text-success">â‚±<?php echo number_format($row['total_amount'], 2); ?></td>
                                     <td><?php echo renderHistoryOrderStatusBadge($row['status'] ?? ''); ?></td>
                                     <td class="small">
                                         <?php if ($orderDateInfo): ?>
@@ -315,7 +318,7 @@ body{
                                         #<?php echo $row['id']; ?>
                                     </td>
                                     <td><i class="bi bi-person me-1 text-muted"></i> <?php echo htmlspecialchars($row['cashier_name']); ?></td>
-                                    <td class="fw-bold text-success">₱<?php echo number_format($row['total_amount'], 2); ?></td>
+                                    <td class="fw-bold text-success">â‚±<?php echo number_format($row['total_amount'], 2); ?></td>
                                     <td class="small">
                                         <?php if ($posDateInfo): ?>
                                             <div><?php echo htmlspecialchars($posDateInfo['date']); ?></div>
@@ -424,9 +427,9 @@ function viewOnlineItems(data) {
                     <tr>
                         <td class="text-start py-1">
                             <b>${productName}</b><br>
-                            <small class="text-muted">${qty} x ₱${price.toFixed(2)}</small>
+                            <small class="text-muted">${qty} x â‚±${price.toFixed(2)}</small>
                         </td>
-                        <td class="text-end align-top py-1 fw-bold">₱${subtotal.toFixed(2)}</td>
+                        <td class="text-end align-top py-1 fw-bold">â‚±${subtotal.toFixed(2)}</td>
                     </tr>
                 `;
             });
@@ -445,7 +448,7 @@ function viewOnlineItems(data) {
             paymentBreakdownHtml = `
                 <div class="d-flex justify-content-between small fw-bold mb-1">
                     <span>TOTAL AMOUNT:</span>
-                    <span>₱${totalAmt.toFixed(2)}</span>
+                    <span>â‚±${totalAmt.toFixed(2)}</span>
                 </div>
                 <div class="text-muted small">
                     Cash on Delivery (Pay upon delivery)
@@ -459,16 +462,16 @@ function viewOnlineItems(data) {
             paymentBreakdownHtml = `
                 <div class="d-flex justify-content-between small fw-bold mb-1">
                     <span>TOTAL AMOUNT:</span>
-                    <span>₱${totalAmt.toFixed(2)}</span>
+                    <span>â‚±${totalAmt.toFixed(2)}</span>
                 </div>
                 <div class="d-flex justify-content-between small text-success fw-bold mb-1">
                     <span>PAID VIA ${paymentMethodName}:</span>
-                    <span>₱${downpayment.toFixed(2)}</span>
+                    <span>â‚±${downpayment.toFixed(2)}</span>
                 </div>
                 <div class="receipt-line"></div>
                 <div class="d-flex justify-content-between small fw-bold text-danger">
                     <span>PAY UPON DELIVERY:</span>
-                    <span>₱${balance.toFixed(2)}</span>
+                    <span>â‚±${balance.toFixed(2)}</span>
                 </div>
             `;
         }
@@ -479,11 +482,11 @@ function viewOnlineItems(data) {
             paymentBreakdownHtml = `
                 <div class="d-flex justify-content-between small fw-bold mb-1">
                     <span>TOTAL AMOUNT:</span>
-                    <span>₱${totalAmt.toFixed(2)}</span>
+                    <span>â‚±${totalAmt.toFixed(2)}</span>
                 </div>
                 <div class="d-flex justify-content-between small text-success fw-bold mb-1">
                     <span>PAID VIA ${paymentMethodName}:</span>
-                    <span>₱${paidAmount.toFixed(2)}</span>
+                    <span>â‚±${paidAmount.toFixed(2)}</span>
                 </div>
             `;
 
@@ -499,7 +502,7 @@ function viewOnlineItems(data) {
             paymentBreakdownHtml = `
                 <div class="d-flex justify-content-between small fw-bold">
                     <span>TOTAL AMOUNT:</span>
-                    <span>₱${totalAmt.toFixed(2)}</span>
+                    <span>â‚±${totalAmt.toFixed(2)}</span>
                 </div>
             `;
         }
@@ -599,9 +602,9 @@ function viewPOSitems(data) {
                     <tr>
                         <td class="text-start py-1">
                             <b>${productName}</b><br>
-                            <small class="text-muted">${qty} x ₱${price.toFixed(2)}</small>
+                            <small class="text-muted">${qty} x â‚±${price.toFixed(2)}</small>
                         </td>
-                        <td class="text-end align-top py-1 fw-bold">₱${subtotal.toFixed(2)}</td>
+                        <td class="text-end align-top py-1 fw-bold">â‚±${subtotal.toFixed(2)}</td>
                     </tr>
                 `;
             });
@@ -647,15 +650,15 @@ function viewPOSitems(data) {
 
             <div class="d-flex justify-content-between small fw-bold mb-1">
                 <span>TOTAL AMOUNT:</span>
-                <span>₱${totalAmt.toFixed(2)}</span>
+                <span>â‚±${totalAmt.toFixed(2)}</span>
             </div>
             <div class="d-flex justify-content-between small text-muted mb-1">
                 <span>Amount Paid:</span>
-                <span>₱${paidAmt.toFixed(2)}</span>
+                <span>â‚±${paidAmt.toFixed(2)}</span>
             </div>
             <div class="d-flex justify-content-between small fw-bold text-success mb-1">
                 <span>CHANGE:</span>
-                <span>₱${changeAmt.toFixed(2)}</span>
+                <span>â‚±${changeAmt.toFixed(2)}</span>
             </div>
 
             <div class="receipt-line mt-2"></div>

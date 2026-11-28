@@ -221,6 +221,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['verify_reg_otp'])) {
 
                     $newUserId = (int) $insertStmt->fetchColumn();
 
+                    try {
+                        sendCustomerRegistrationConfirmationEmail(
+                            (string) $pending['email'],
+                            (string) $pending['fullname'],
+                            (string) $pending['username'],
+                            'Email Registration'
+                        );
+                    } catch (Throwable $mailEx) {
+                        error_log('Welcome registration email error: ' . $mailEx->getMessage());
+                    }
+
                     session_regenerate_id(true);
                     $_SESSION['user_id']   = $newUserId;
                     $_SESSION['username']  = $pending['username'];
@@ -548,6 +559,9 @@ try {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>R. Taipan Hardware</title>
+    <link rel="icon" type="image/jpeg" href="assets/logo.jpg?v=20261128">
+    <link rel="shortcut icon" type="image/jpeg" href="assets/logo.jpg?v=20261128">
+    <link rel="apple-touch-icon" href="assets/logo.jpg?v=20261128">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
     <style>

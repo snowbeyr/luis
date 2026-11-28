@@ -99,6 +99,9 @@ try {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Customer Dashboard | R. Taipan Hardware</title>
+    <link rel="icon" type="image/jpeg" href="../assets/logo.jpg?v=20261128">
+    <link rel="shortcut icon" type="image/jpeg" href="../assets/logo.jpg?v=20261128">
+    <link rel="apple-touch-icon" href="../assets/logo.jpg?v=20261128">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
     <style>
@@ -300,7 +303,7 @@ try {
 
                 <div class="d-flex align-items-center gap-2">
                     <a href="cart.php" id="navbarCartLink" class="btn btn-warning btn-sm position-relative fw-semibold">
-                        🛒 Cart
+                        ðŸ›’ Cart
                         <?php
                         $cartCount = isset($_SESSION['cart']) ? count($_SESSION['cart']) : 0;
                         if ($cartCount > 0) {
@@ -415,9 +418,9 @@ try {
         <div class="row row-cols-2 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4" id="productResults">
             <?php if (!empty($products)) { ?>
                 <?php foreach ($products as $row) {
-                    $price_display = "₱" . number_format($row['min_price'], 2);
+                    $price_display = "â‚±" . number_format($row['min_price'], 2);
                     if ($row['variant_count'] > 0 && $row['min_price'] != $row['max_price']) {
-                        $price_display .= " - ₱" . number_format($row['max_price'], 2);
+                        $price_display .= " - â‚±" . number_format($row['max_price'], 2);
                     }
 
                     // Dynamic Google Drive Image Resolver (Kaparehas ng sa products.php)
@@ -525,14 +528,14 @@ try {
                             <span id="modalCategory" class="badge bg-secondary align-self-start mb-2"></span>
                             <h4 id="modalProductName" class="fw-bold mb-1"></h4>
 
-                            <h3 class="text-success fw-bold mb-0">₱<span id="modalDisplayPrice">0.00</span></h3>
+                            <h3 class="text-success fw-bold mb-0">â‚±<span id="modalDisplayPrice">0.00</span></h3>
                             <p class="text-muted small mb-2">Available Stock: <span id="modalDisplayStock"
                                     class="fw-bold">0</span></p>
 
                             <div
                                 class="mb-2 bg-light p-2 rounded border d-flex justify-content-between align-items-center">
                                 <span class="text-secondary small fw-bold">Total:</span>
-                                <span class="text-success fw-bold fs-5">₱<span id="modalTotalPrice">0.00</span></span>
+                                <span class="text-success fw-bold fs-5">â‚±<span id="modalTotalPrice">0.00</span></span>
                             </div>
 
                             <hr class="my-1">
@@ -728,7 +731,7 @@ if (searchInputField) {
                         defaultOpt.value = "MAIN_PRODUCT";
 
                         var mainItemName = data.product.product_name.toUpperCase();
-                        defaultOpt.innerText = `${mainItemName} (₱${parseFloat(data.product.price).toLocaleString(undefined, { minimumFractionDigits: 2 })})`;
+                        defaultOpt.innerText = `${mainItemName} (â‚±${parseFloat(data.product.price).toLocaleString(undefined, { minimumFractionDigits: 2 })})`;
 
                         defaultOpt.setAttribute('data-price', data.product.price);
                         defaultOpt.setAttribute('data-stock', data.product.stock);
@@ -997,7 +1000,7 @@ if (searchInputField) {
                 </div>
             </div>
             <hr class="my-2 border-secondary">
-            <div class="text-center text-white-50" style="font-size:0.78rem;">© 2026 R. Taipan Hardware Store. All Rights Reserved.</div>
+            <div class="text-center text-white-50" style="font-size:0.78rem;">Â© 2026 R. Taipan Hardware Store. All Rights Reserved.</div>
         </div>
     </footer>
 <?php require_once __DIR__ . '/../includes/app_modal.php'; ?>

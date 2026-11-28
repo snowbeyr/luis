@@ -3,6 +3,7 @@ session_start();
 
 require_once __DIR__ . '/vendor/autoload.php';
 require_once __DIR__ . '/config/db.php';
+require_once __DIR__ . '/config/email.php';
 
 date_default_timezone_set('Asia/Manila');
 
@@ -176,6 +177,17 @@ try {
         ]);
 
         $newUserId = (int) $insertStmt->fetchColumn();
+
+        try {
+            sendCustomerRegistrationConfirmationEmail(
+                (string) $email,
+                (string) $displayName,
+                (string) $username,
+                'Google Sign-In'
+            );
+        } catch (Throwable $mailEx) {
+            error_log('Google registration welcome email error: ' . $mailEx->getMessage());
+        }
 
         session_regenerate_id(true);
         $_SESSION['user_id']   = $newUserId;

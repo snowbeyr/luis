@@ -178,3 +178,48 @@ function sendSystemEmail(string $toEmail, string $toName, string $subject, strin
     $finalError = !empty($errors) ? implode(' | ', $errors) : 'No mail providers configured.';
     return ['success' => false, 'error' => $finalError];
 }
+
+/**
+ * Sends a registration confirmation email when a customer creates a new account.
+ */
+function sendCustomerRegistrationConfirmationEmail(
+    string $toEmail,
+    string $fullName,
+    string $username,
+    string $authMethod = 'Email Registration'
+): array {
+    $safeName = htmlspecialchars($fullName !== '' ? $fullName : $username, ENT_QUOTES, 'UTF-8');
+    $safeUsername = htmlspecialchars($username, ENT_QUOTES, 'UTF-8');
+    $safeEmail = htmlspecialchars($toEmail, ENT_QUOTES, 'UTF-8');
+    $safeMethod = htmlspecialchars($authMethod, ENT_QUOTES, 'UTF-8');
+    $year = date('Y');
+
+    $subject = 'Account Registered - R. Taipan Hardware';
+    $htmlBody = "
+        <div style='font-family:Arial,sans-serif;max-width:580px;margin:auto;padding:24px;border:1px solid #e2e8f0;border-radius:14px;background:#ffffff;'>
+            <div style='text-align:center;margin-bottom:20px;'>
+                <h2 style='color:#051c3c;margin:0 0 6px;'>Welcome to R. Taipan Hardware!</h2>
+                <p style='color:#16a34a;font-size:14px;font-weight:bold;margin:0;'>Account Registration Confirmed</p>
+            </div>
+            <p style='color:#334155;font-size:15px;'>Hello <strong>{$safeName}</strong>,</p>
+            <p style='color:#334155;font-size:14px;line-height:1.6;'>
+                Your customer account has been successfully created and is now officially registered in the <strong>R. Taipan Hardware</strong> system.
+            </p>
+            <div style='background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:16px;margin:20px 0;'>
+                <p style='margin:0 0 8px;color:#051c3c;font-size:14px;font-weight:bold;'>Account Summary</p>
+                <p style='margin:4px 0;color:#334155;font-size:13px;'><strong>Full Name:</strong> {$safeName}</p>
+                <p style='margin:4px 0;color:#334155;font-size:13px;'><strong>Username:</strong> {$safeUsername}</p>
+                <p style='margin:4px 0;color:#334155;font-size:13px;'><strong>Email:</strong> {$safeEmail}</p>
+                <p style='margin:4px 0;color:#334155;font-size:13px;'><strong>Sign-Up Method:</strong> {$safeMethod}</p>
+                <p style='margin:4px 0;color:#16a34a;font-size:13px;'><strong>Status:</strong> Registered &amp; Active</p>
+            </div>
+            <p style='color:#334155;font-size:14px;line-height:1.6;'>
+                You can now log in anytime to browse hardware supplies, add items to your cart, and track your orders online.
+            </p>
+            <hr style='border:none;border-top:1px solid #e2e8f0;margin:20px 0;'>
+            <p style='color:#94a3b8;font-size:12px;margin:0;text-align:center;'>&copy; {$year} R. Taipan Hardware. All rights reserved.</p>
+        </div>
+    ";
+
+    return sendSystemEmail($toEmail, $fullName !== '' ? $fullName : $username, $subject, $htmlBody);
+}

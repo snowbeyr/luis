@@ -32,6 +32,9 @@ $orders_query = $pdo->query("SELECT * FROM orders ORDER BY order_date DESC LIMIT
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Owner Dashboard</title>
+    <link rel="icon" type="image/jpeg" href="../assets/logo.jpg?v=20261128">
+    <link rel="shortcut icon" type="image/jpeg" href="../assets/logo.jpg?v=20261128">
+    <link rel="apple-touch-icon" href="../assets/logo.jpg?v=20261128">
 
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
@@ -213,7 +216,7 @@ body{
                 <div class="card-body">
                     <h6 class="text-muted">Total Completed Sales</h6>
                     <h3 class="text-primary fw-bold">
-                        ₱<?= number_format($sales_data['total_sales'] ?? 0, 2); ?>
+                        â‚±<?= number_format($sales_data['total_sales'] ?? 0, 2); ?>
                     </h3>
                 </div>
             </div>
@@ -268,7 +271,7 @@ body{
                         <tr>
                             <td>#<?= $row['id']; ?></td>
                             <td><?= htmlspecialchars($row['fullname'].' '.$row['surname']); ?></td>
-                            <td>₱<?= number_format($row['total_amount'], 2); ?></td>
+                            <td>â‚±<?= number_format($row['total_amount'], 2); ?></td>
                             <td>
                                 <span class="badge <?= $badge_class; ?>">
                                     <?= ucfirst($row['status']); ?>

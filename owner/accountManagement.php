@@ -66,7 +66,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     if ($stmt->execute([$username, $fullname, $phone_number, $email, $hashedPassword, $role])) {
                         $success = "Account successfully created.";
 
-                        // ─── AUDIT TRAIL LOG FOR ADD ACCOUNT ───
+                        // â”€â”€â”€ AUDIT TRAIL LOG FOR ADD ACCOUNT â”€â”€â”€
                         $auditAction = "Add Account";
                         $details = "Owner created a new account: {$username} ({$role})";
                         $ipAddress = $_SERVER['REMOTE_ADDR'] ?? 'N/A';
@@ -103,7 +103,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     if ($stmt->execute([$userId])) {
                         $success = "Account successfully archived.";
 
-                        // ─── AUDIT TRAIL LOG FOR ARCHIVE ACCOUNT ───
+                        // â”€â”€â”€ AUDIT TRAIL LOG FOR ARCHIVE ACCOUNT â”€â”€â”€
                         $auditAction = "Archive Account";
                         $details = "Owner archived account: {$targetUsername} (ID: {$userId})";
                         $ipAddress = $_SERVER['REMOTE_ADDR'] ?? 'N/A';
@@ -138,7 +138,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     if ($stmt->execute([$userId])) {
                         $success = "Account successfully unarchived and restored to active status.";
 
-                        // ─── AUDIT TRAIL LOG FOR UNARCHIVE ACCOUNT ───
+                        // â”€â”€â”€ AUDIT TRAIL LOG FOR UNARCHIVE ACCOUNT â”€â”€â”€
                         $auditAction = "Unarchive Account";
                         $details = "Owner unarchived account: {$targetUsername} (ID: {$userId})";
                         $ipAddress = $_SERVER['REMOTE_ADDR'] ?? 'N/A';
@@ -288,6 +288,9 @@ $countArchived = (int)($pdo->query("SELECT COUNT(*) AS total FROM users WHERE st
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Account Management | R. Taipan Owner</title>
+    <link rel="icon" type="image/jpeg" href="../assets/logo.jpg?v=20261128">
+    <link rel="shortcut icon" type="image/jpeg" href="../assets/logo.jpg?v=20261128">
+    <link rel="apple-touch-icon" href="../assets/logo.jpg?v=20261128">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
     <style>
@@ -638,27 +641,27 @@ $countArchived = (int)($pdo->query("SELECT COUNT(*) AS total FROM users WHERE st
             <div class="modal-body px-4 py-3">
                 <div class="user-info-row">
                     <span class="user-info-label">Full Name</span>
-                    <span class="user-info-value" id="viewFullname">—</span>
+                    <span class="user-info-value" id="viewFullname">â€”</span>
                 </div>
                 <div class="user-info-row">
                     <span class="user-info-label">Username</span>
-                    <span class="user-info-value" id="viewUsername">—</span>
+                    <span class="user-info-value" id="viewUsername">â€”</span>
                 </div>
                 <div class="user-info-row">
                     <span class="user-info-label">Contact No.</span>
-                    <span class="user-info-value" id="viewPhone">—</span>
+                    <span class="user-info-value" id="viewPhone">â€”</span>
                 </div>
                 <div class="user-info-row">
                     <span class="user-info-label">Email Address</span>
-                    <span class="user-info-value" id="viewEmail">—</span>
+                    <span class="user-info-value" id="viewEmail">â€”</span>
                 </div>
                 <div class="user-info-row">
                     <span class="user-info-label">Role</span>
-                    <span class="user-info-value"><span class="role-badge" id="viewRole">—</span></span>
+                    <span class="user-info-value"><span class="role-badge" id="viewRole">â€”</span></span>
                 </div>
                 <div class="user-info-row">
                     <span class="user-info-label">Status</span>
-                    <span class="user-info-value" id="viewStatus">—</span>
+                    <span class="user-info-value" id="viewStatus">â€”</span>
                 </div>
             </div>
             <div class="modal-footer bg-light px-4 py-2 border-top-0">
@@ -842,22 +845,22 @@ document.addEventListener('DOMContentLoaded', function () {
             const button = event.relatedTarget;
             if (!button) return;
 
-            const fullname = button.getAttribute('data-fullname') || '—';
-            const username = button.getAttribute('data-username') || '—';
-            const phone = button.getAttribute('data-phone') || '—';
-            const email = button.getAttribute('data-email') || '—';
-            const role = button.getAttribute('data-role') || '—';
-            const status = button.getAttribute('data-status') || '—';
+            const fullname = button.getAttribute('data-fullname') || 'â€”';
+            const username = button.getAttribute('data-username') || 'â€”';
+            const phone = button.getAttribute('data-phone') || 'â€”';
+            const email = button.getAttribute('data-email') || 'â€”';
+            const role = button.getAttribute('data-role') || 'â€”';
+            const status = button.getAttribute('data-status') || 'â€”';
 
-            document.getElementById('viewFullname').textContent = fullname || '—';
-            document.getElementById('viewUsername').textContent = username || '—';
-            document.getElementById('viewPhone').textContent = phone || '—';
-            document.getElementById('viewEmail').textContent = email || '—';
-            document.getElementById('viewRole').textContent = role || '—';
+            document.getElementById('viewFullname').textContent = fullname || 'â€”';
+            document.getElementById('viewUsername').textContent = username || 'â€”';
+            document.getElementById('viewPhone').textContent = phone || 'â€”';
+            document.getElementById('viewEmail').textContent = email || 'â€”';
+            document.getElementById('viewRole').textContent = role || 'â€”';
 
             const statusEl = document.getElementById('viewStatus');
             const badgeClass = status === 'Active' ? 'status-active' : 'status-archived';
-            statusEl.innerHTML = `<span class="status-badge ${badgeClass}">${status || '—'}</span>`;
+            statusEl.innerHTML = `<span class="status-badge ${badgeClass}">${status || 'â€”'}</span>`;
         });
     }
 
