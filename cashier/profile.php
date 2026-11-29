@@ -176,9 +176,9 @@ $display_name = !empty($user['fullname']) ? $user['fullname'] : $user['username'
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>My Profile | Cashier Dashboard</title>
-    <link rel="icon" type="image/jpeg" href="../assets/logo.jpg?v=20261128">
-    <link rel="shortcut icon" type="image/jpeg" href="../assets/logo.jpg?v=20261128">
-    <link rel="apple-touch-icon" href="../assets/logo.jpg?v=20261128">
+    <link rel="icon" type="image/png" href="../assets/favicon.png?v=20261129">
+    <link rel="shortcut icon" type="image/png" href="../assets/favicon.png?v=20261129">
+    <link rel="apple-touch-icon" href="../assets/favicon.png?v=20261129">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
     <style>
