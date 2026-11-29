@@ -1,6 +1,7 @@
 <?php
 session_start();
 require_once __DIR__ . '/../config/db.php';
+require_once __DIR__ . '/../includes/inventory_helpers.php';
 
 // OWNER ACCESS ONLY
 if (!isset($_SESSION['user_id']) || strtolower($_SESSION['role'] ?? '') !== 'owner') {
@@ -184,7 +185,7 @@ if ($search !== '') {
     array_push($params, $searchTerm, $searchTerm, $searchTerm, $searchTerm, $searchTerm);
 }
 
-$sql = "SELECT id, username, fullname, phone_number, email, role, status FROM users";
+$sql = "SELECT id, username, fullname, phone_number, email, role, status, created_at FROM users";
 if (!empty($whereClauses)) {
     $sql .= " WHERE " . implode(" AND ", $whereClauses);
 }
@@ -196,6 +197,8 @@ function renderAccountRows(array $accounts, string $tab, int $currentOwnerId): s
         foreach ($accounts as $account):
             $isArchived = (($account['status'] ?? '') === 'Archived');
             $isSelf = ($currentOwnerId > 0 && (int)$account['id'] === $currentOwnerId);
+            $registeredInfo = formatTimelineStepDateTime($account['created_at'] ?? null);
+            $registeredDisplay = $registeredInfo['full'] ?? '—';
             ?>
             <tr>
                 <td><?= (int)$account['id'] ?></td>
@@ -219,7 +222,8 @@ function renderAccountRows(array $accounts, string $tab, int $currentOwnerId): s
                             data-phone="<?= e($account['phone_number'] ?? '') ?>"
                             data-email="<?= e($account['email'] ?? '') ?>"
                             data-role="<?= e($account['role'] ?? '') ?>"
-                            data-status="<?= e($account['status'] ?? '') ?>">
+                            data-status="<?= e($account['status'] ?? '') ?>"
+                            data-registered="<?= e($registeredDisplay) ?>">
                         <i class="bi bi-eye me-1"></i>View User
                     </button>
                 </td>
@@ -663,6 +667,10 @@ $countArchived = (int)($pdo->query("SELECT COUNT(*) AS total FROM users WHERE st
                     <span class="user-info-label">Status</span>
                     <span class="user-info-value" id="viewStatus">—</span>
                 </div>
+                <div class="user-info-row">
+                    <span class="user-info-label">Registered</span>
+                    <span class="user-info-value" id="viewRegistered">—</span>
+                </div>
             </div>
             <div class="modal-footer bg-light px-4 py-2 border-top-0">
                 <button type="button" class="btn btn-primary-custom btn-sm px-3 fw-bold" data-bs-dismiss="modal">Close</button>
@@ -851,12 +859,14 @@ document.addEventListener('DOMContentLoaded', function () {
             const email = button.getAttribute('data-email') || '—';
             const role = button.getAttribute('data-role') || '—';
             const status = button.getAttribute('data-status') || '—';
+            const registered = button.getAttribute('data-registered') || '—';
 
             document.getElementById('viewFullname').textContent = fullname || '—';
             document.getElementById('viewUsername').textContent = username || '—';
             document.getElementById('viewPhone').textContent = phone || '—';
             document.getElementById('viewEmail').textContent = email || '—';
             document.getElementById('viewRole').textContent = role || '—';
+            document.getElementById('viewRegistered').textContent = registered || '—';
 
             const statusEl = document.getElementById('viewStatus');
             const badgeClass = status === 'Active' ? 'status-active' : 'status-archived';
