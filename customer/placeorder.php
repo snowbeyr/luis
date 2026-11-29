@@ -110,7 +110,7 @@ function normalizeCheckoutPhoneDigits(string $raw): string {
 /**
  * Verifies whether a recipient string matches the expected official number either in full
  * (e.g. 09073595023) or as a masked e-wallet receipt number ending in its last 4 digits
- * (e.g. "09......5023" or "+63 9â€¢â€¢ â€¢â€¢â€¢ 5023"). Returns normalized official number on match, else ''.
+ * (e.g. "09......5023" or "+63 9•• ••• 5023"). Returns normalized official number on match, else ''.
  */
 function resolveMatchedCheckoutRecipient(string $rawSentTo, string $expectedRecipient): string {
     $trimmed = trim($rawSentTo);
@@ -171,7 +171,7 @@ function validateCheckoutPaymentDetails(
         return [
             'ok' => false,
             'title' => 'Payment Method Unavailable',
-            'message' => 'Cash on Delivery (COD) is unavailable for orders â‚±5,000.00 and above. Please choose GCash or Maya.',
+            'message' => 'Cash on Delivery (COD) is unavailable for orders ₱5,000.00 and above. Please choose GCash or Maya.',
             'modal_type' => 'warning'
         ];
     }
@@ -262,7 +262,7 @@ function validateCheckoutPaymentDetails(
         return [
             'ok' => false,
             'title' => 'Invalid Payment Amount',
-            'message' => 'The receipt payment amount must exactly match the required amount of â‚±' . number_format($expected_amount, 2) . '. Underpayments and overpayments cannot proceed.'
+            'message' => 'The receipt payment amount must exactly match the required amount of ₱' . number_format($expected_amount, 2) . '. Underpayments and overpayments cannot proceed.'
         ];
     }
 
@@ -292,7 +292,7 @@ function validateCheckoutPaymentDetails(
             continue;
         }
         $cleanedDt = preg_replace('/(\d+)(st|nd|rd|th)\b/i', '$1', $dtCandidate);
-        $cleanedDt = preg_replace('/\s+/', ' ', str_replace(['â€¢', '|'], ' ', (string)$cleanedDt));
+        $cleanedDt = preg_replace('/\s+/', ' ', str_replace(['•', '|'], ' ', (string)$cleanedDt));
         if (preg_match('/^\d{4}-\d{2}-\d{2}$/', $cleanedDt)) {
             $tmpDt = DateTimeImmutable::createFromFormat('!Y-m-d', $cleanedDt, $manilaTz);
             if ($tmpDt instanceof DateTimeImmutable) {
@@ -462,7 +462,7 @@ if (isset($_POST['review_order']) || isset($_POST['review_ajax'])) {
     };
 
     if ($checkout_source !== 'buynow' && $grand_total < 3000) {
-        $respondReviewError('Minimum Order Not Met', 'Minimum order requirement of â‚±3,000.00 is required for delivery checkout. Please add more items in your cart.', 'warning');
+        $respondReviewError('Minimum Order Not Met', 'Minimum order requirement of ₱3,000.00 is required for delivery checkout. Please add more items in your cart.', 'warning');
     }
 
     if (!$liveHydration['can_checkout']) {
@@ -653,7 +653,7 @@ if (isset($_POST['confirm_place_order'])) {
 
         if ($checkout_source !== 'buynow' && $lockedGrandTotal < 3000) {
             $pdo->rollBack();
-            $redirectReviewError('Minimum Order Not Met', 'Updated order total (â‚±' . number_format($lockedGrandTotal, 2) . ') is below the â‚±3,000.00 minimum requirement. Please return to your cart.', 'warning');
+            $redirectReviewError('Minimum Order Not Met', 'Updated order total (₱' . number_format($lockedGrandTotal, 2) . ') is below the ₱3,000.00 minimum requirement. Please return to your cart.', 'warning');
         }
 
         if (!$lockedHydration['can_checkout']) {
@@ -1153,9 +1153,9 @@ $buyNowEditUrl = ($buyNowFirstItem && !empty($buyNowFirstItem['id'])) ? ('produc
                             loading="lazy">
                         <div class="flex-grow-1 overflow-hidden">
                             <h6 class="mb-0 fw-bold small text-truncate"><?php echo htmlspecialchars($item['display_name']); ?></h6>
-                            <small class="text-muted">Unit: <?php echo htmlspecialchars($item['unit']); ?> Â· Qty: <?php echo (int)$item['qty']; ?> Ã— â‚±<?php echo number_format((float)$item['price'], 2); ?></small>
+                            <small class="text-muted">Unit: <?php echo htmlspecialchars($item['unit']); ?> · Qty: <?php echo (int)$item['qty']; ?> × ₱<?php echo number_format((float)$item['price'], 2); ?></small>
                         </div>
-                        <div class="text-end fw-bold small ms-2">â‚±<?php echo number_format((float)$item['subtotal'], 2); ?></div>
+                        <div class="text-end fw-bold small ms-2">₱<?php echo number_format((float)$item['subtotal'], 2); ?></div>
                     </div>
                 <?php endforeach; ?>
             </div>
@@ -1165,7 +1165,7 @@ $buyNowEditUrl = ($buyNowFirstItem && !empty($buyNowFirstItem['id'])) ? ('produc
         <div class="mt-auto pt-2 bg-white flex-shrink-0 border-top">
             <div class="d-flex justify-content-between align-items-center small text-secondary">
                 <span>Subtotal Amount:</span>
-                <span>â‚±<?php echo number_format($grand_total, 2); ?></span>
+                <span>₱<?php echo number_format($grand_total, 2); ?></span>
             </div>
 
             <?php if ($grand_total >= 5000): ?>
@@ -1176,13 +1176,13 @@ $buyNowEditUrl = ($buyNowFirstItem && !empty($buyNowFirstItem['id'])) ? ('produc
                     </div>
                     <div class="d-flex justify-content-between align-items-center fs-5 fw-bold text-dark">
                         <span id="label_due_text">Amount to Pay Now:</span>
-                        <span class="text-primary" id="display_due_amount">â‚±<?php echo number_format($grand_total * 0.5, 2); ?></span>
+                        <span class="text-primary" id="display_due_amount">₱<?php echo number_format($grand_total * 0.5, 2); ?></span>
                     </div>
                 </div>
             <?php else: ?>
                 <div class="d-flex justify-content-between align-items-center fs-5 fw-bold text-dark mt-2 pt-2 border-top">
                     <span>Total Amount:</span>
-                    <span class="text-primary">â‚±<?php echo number_format($grand_total, 2); ?></span>
+                    <span class="text-primary">₱<?php echo number_format($grand_total, 2); ?></span>
                 </div>
             <?php endif; ?>
         </div>
@@ -1200,7 +1200,7 @@ $buyNowEditUrl = ($buyNowFirstItem && !empty($buyNowFirstItem['id'])) ? ('produc
                 <div class="alert alert-danger py-2 small mb-3">
                     <div class="fw-bold"><i class="bi bi-exclamation-triangle-fill me-1"></i> Cart Notice</div>
                     <?php if ($min_order_unmet): ?>
-                        <div>Minimum order requirement of â‚±3,000.00 is required for delivery checkout.</div>
+                        <div>Minimum order requirement of ₱3,000.00 is required for delivery checkout.</div>
                     <?php endif; ?>
                     <?php foreach ($checkout_issues as $iss): ?>
                         <div><?= htmlspecialchars($iss, ENT_QUOTES, 'UTF-8'); ?></div>
@@ -1325,7 +1325,7 @@ $buyNowEditUrl = ($buyNowFirstItem && !empty($buyNowFirstItem['id'])) ? ('produc
                     <div class="col-12">
                         <?php if ($grand_total >= 5000): ?>
                             <div id="payment_option_box" class="alert alert-info p-3">
-                                <p class="fw-bold small text-danger mb-2">Note: Orders â‚±5,000+ require payment scheme selection.</p>
+                                <p class="fw-bold small text-danger mb-2">Note: Orders ₱5,000+ require payment scheme selection.</p>
                                 <div class="form-check">
                                     <input class="form-check-input" type="radio" name="payment_scheme" value="50_percent" <?= ($draftScheme !== 'full_payment') ? 'checked' : ''; ?> id="opt1" onchange="updatePaymentDisplay()">
                                     <label class="form-check-label" for="opt1">50% Downpayment</label>
@@ -1540,11 +1540,11 @@ $buyNowEditUrl = ($buyNowFirstItem && !empty($buyNowFirstItem['id'])) ? ('produc
                                 </div>
                                 <div class="d-flex justify-content-between align-items-center fs-5 fw-bold text-dark pt-2 border-top mt-2">
                                     <span>Final Order Total</span>
-                                    <span class="text-primary" id="reviewFooterGrandTotal">â‚±0.00</span>
+                                    <span class="text-primary" id="reviewFooterGrandTotal">₱0.00</span>
                                 </div>
                                 <div id="reviewFooterDownpaymentRow" class="d-flex justify-content-between align-items-center fw-bold text-success mt-1 d-none">
                                     <span>Amount Paid / Due Now (50% Downpayment)</span>
-                                    <span id="reviewFooterAmountDue">â‚±0.00</span>
+                                    <span id="reviewFooterAmountDue">₱0.00</span>
                                 </div>
                             </div>
                         </div>
@@ -1876,11 +1876,11 @@ function updatePaymentDisplay() {
         let half = grandTotal * 0.5;
         if (labelScheme) labelScheme.innerText = "50% Downpayment";
         if (dueText) dueText.innerText = "Amount to Pay Now:";
-        if (displayDue) displayDue.innerText = "â‚±" + half.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+        if (displayDue) displayDue.innerText = "₱" + half.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});
     } else {
         if (labelScheme) labelScheme.innerText = "Full Payment";
         if (dueText) dueText.innerText = "Total Amount to Pay:";
-        if (displayDue) displayDue.innerText = "â‚±" + grandTotal.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+        if (displayDue) displayDue.innerText = "₱" + grandTotal.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});
     }
 
     const proofInput = document.getElementById('proof_of_payment_input');
@@ -1913,7 +1913,7 @@ function extractExactPaymentAmount(text, requiredAmount) {
         return str.replace(/,/g, '').replace(/\s+/g, '').replace(/\.\s+/g, '.').trim();
     };
 
-    const amtPattern = /(?:PHP|â‚±)?\s*([0-9]{1,3}(?:[,\s][0-9]{3})*(?:\.\s*[0-9]{2})|[0-9]+(?:\.\s*[0-9]{2}))/gi;
+    const amtPattern = /(?:PHP|₱)?\s*([0-9]{1,3}(?:[,\s][0-9]{3})*(?:\.\s*[0-9]{2})|[0-9]+(?:\.\s*[0-9]{2}))/gi;
     let candidates = [];
 
     // Pass 1: Labeled amount lines (e.g. "Total Amount Sent", "Amount Sent", "Amount Paid", "Payment Amount", "Amount", "Sent")
@@ -1946,10 +1946,10 @@ function extractExactPaymentAmount(text, requiredAmount) {
         }
     }
 
-    // Pass 2: Lines with Currency symbols PHP / â‚± that are NOT fee lines
+    // Pass 2: Lines with Currency symbols PHP / ₱ that are NOT fee lines
     for (let line of lines) {
         if (isIgnoredLine(line)) continue;
-        if (/(?:PHP|â‚±)/i.test(line)) {
+        if (/(?:PHP|₱)/i.test(line)) {
             let matches = [...line.matchAll(amtPattern)];
             for (let m of matches) {
                 let val = parseFloat(cleanNum(m[1]));
@@ -2042,7 +2042,7 @@ function extractReferenceNumber(text) {
                     .replace(/\b\d{1,2}[\/\.-]\d{1,2}[\/\.-]\d{2,4}.*$/i, '')
                     .trim();
                 let nextClean = cleanNext.replace(/[^A-Za-z0-9]/g, '');
-                if (/^(?:Amount|PHP|â‚±|Date|Time|Sent|To|From|Fee)/i.test(nextLine)) break;
+                if (/^(?:Amount|PHP|₱|Date|Time|Sent|To|From|Fee)/i.test(nextLine)) break;
                 if (nextClean.length >= 8 && nextClean.length <= 30 && !isPhone(cleanNext)) {
                     return nextClean;
                 }
@@ -2167,7 +2167,7 @@ function findMaskedRecipientMatch(textOrValue, officialNumber, isDirectField = f
     const last4 = officialNumber.slice(-4);
     const escapedLast4 = last4.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
-    // Direct sent_to field from Gemini (e.g. "09......5023", "+63 9â€¢â€¢ â€¢â€¢â€¢ 5023", "+63 9ee eee 5023", "â€¢â€¢â€¢â€¢5023", "5023")
+    // Direct sent_to field from Gemini (e.g. "09......5023", "+63 9•• ••• 5023", "+63 9ee eee 5023", "••••5023", "5023")
     if (isDirectField) {
         const digitsOnly = str.replace(/\D/g, '');
         if (digitsOnly.length >= 4 && digitsOnly.length <= 9 && digitsOnly.endsWith(last4)) {
@@ -2187,8 +2187,8 @@ function findMaskedRecipientMatch(textOrValue, officialNumber, isDirectField = f
 
     // 2. Line-by-line scan for masked recipient or standalone last4 outside Ref No / Amount / Date lines
     const lines = str.split(/\r?\n/);
-    const skipLinePat = /\b(?:ref|reference|amount|total|fee|php|balance|date|time|carbon|gco2)\b|â‚±/i;
-    const maskLinePat = new RegExp('[.*â€¢â—â—¦Â·âˆ™Â°oOxXeEcCgGqQ~_*+\\-]{2,}[\\s\\-]*' + escapedLast4 + '\\b', 'i');
+    const skipLinePat = /\b(?:ref|reference|amount|total|fee|php|balance|date|time|carbon|gco2)\b|₱/i;
+    const maskLinePat = new RegExp('[.*•●◦·∙°oOxXeEcCgGqQ~_*+\\-]{2,}[\\s\\-]*' + escapedLast4 + '\\b', 'i');
     const isolatedLast4Pat = new RegExp('(?:^|[^\\d.,:])' + escapedLast4 + '(?:$|[^\\d])');
 
     for (const rawLine of lines) {
@@ -2196,7 +2196,7 @@ function findMaskedRecipientMatch(textOrValue, officialNumber, isDirectField = f
         if (!line || skipLinePat.test(line)) continue;
         const mm = line.match(maskLinePat);
         if (mm && mm[0]) return mm[0].trim();
-        if (isolatedLast4Pat.test(line)) return 'â€¢â€¢â€¢â€¢' + last4;
+        if (isolatedLast4Pat.test(line)) return '••••' + last4;
     }
 
     return '';
@@ -2230,7 +2230,7 @@ function parseManilaDateCandidate(rawStr) {
     if (!rawStr) return null;
     const str = String(rawStr)
         .replace(/(\d+)(st|nd|rd|th)\b/gi, '$1')
-        .replace(/[â€¢|]/g, ' ')
+        .replace(/[•|]/g, ' ')
         .replace(/\s+/g, ' ')
         .trim();
     if (!str) return null;
@@ -2483,7 +2483,7 @@ async function processReceiptOCR(fileInput) {
         if (amt) {
             let fAmt = parseFloat(amt).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});
             let fReq = reqAmt.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});
-            h += `<div>Detected Payment Amount: <b>â‚±${fAmt}</b> (Required: â‚±${fReq})</div>`;
+            h += `<div>Detected Payment Amount: <b>₱${fAmt}</b> (Required: ₱${fReq})</div>`;
         }
         if (sentTo) h += `<div>Sent To Number: <b>${escapeOcrHtml(sentTo)}</b></div>`;
         if (dt) h += `<div>Date & Time: <b>${escapeOcrHtml(dt)}</b></div>`;
@@ -2664,7 +2664,7 @@ async function processReceiptOCR(fileInput) {
                     'alert-danger',
                     'bi-exclamation-triangle-fill text-danger',
                     'Amount Mismatch Detected',
-                    `The detected payment amount does not match the required amount of â‚±${reqFormatted}. Both underpayments and overpayments cannot proceed.`,
+                    `The detected payment amount does not match the required amount of ₱${reqFormatted}. Both underpayments and overpayments cannot proceed.`,
                     detailsHtml
                 );
             } else {
@@ -2742,7 +2742,7 @@ function selectSavedAddress(addressId) {
 }
 
 function formatPeso(val) {
-    return 'â‚±' + Number(val || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    return '₱' + Number(val || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 }
 
 function populateAndShowReviewModal(data) {

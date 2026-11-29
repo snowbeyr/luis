@@ -348,7 +348,7 @@ title="<?php echo $productName; ?>">
 </h6>
 
 <p class="text-primary fw-bold product-price mb-1">
-â‚±<?php echo number_format((float)$row['price'], 2); ?>
+₱<?php echo number_format((float)$row['price'], 2); ?>
 </p>
 
 <small class="text-muted product-stock">
@@ -409,7 +409,7 @@ placeholder="Sold To">
 <div class="d-flex justify-content-between align-items-center mb-2">
 <h5 class="fw-bold mb-0">TOTAL</h5>
 <h4 class="text-primary fw-bold mb-0">
-â‚±<span id="total">0.00</span>
+₱<span id="total">0.00</span>
 </h4>
 </div>
 
@@ -424,7 +424,7 @@ oninput="calcChange()">
 
 <div class="d-flex justify-content-between mb-3 text-danger fw-bold">
 <span>CHANGE</span>
-<span>â‚±<span id="change">0.00</span></span>
+<span>₱<span id="change">0.00</span></span>
 </div>
 
 <button
@@ -502,16 +502,16 @@ onclick="clearCart()">
 </div>
 <div class="d-flex justify-content-between align-items-center mb-1">
 <span class="text-muted small">Total Amount</span>
-<strong class="fs-6 text-dark">â‚±<span id="reviewTotalAmount">0.00</span></strong>
+<strong class="fs-6 text-dark">₱<span id="reviewTotalAmount">0.00</span></strong>
 </div>
 <div class="d-flex justify-content-between align-items-center mb-1">
 <span class="text-muted small">Paid Amount</span>
-<strong class="fs-6 text-primary">â‚±<span id="reviewPaidAmount">0.00</span></strong>
+<strong class="fs-6 text-primary">₱<span id="reviewPaidAmount">0.00</span></strong>
 </div>
 <hr class="my-2">
 <div class="d-flex justify-content-between align-items-center">
 <span class="fw-bold text-danger">Change</span>
-<strong class="fs-5 text-danger">â‚±<span id="reviewChangeAmount">0.00</span></strong>
+<strong class="fs-5 text-danger">₱<span id="reviewChangeAmount">0.00</span></strong>
 </div>
 </div>
 </div>
@@ -609,7 +609,7 @@ ${escapeHtml(item.name)}
 <button
 class="btn btn-outline-secondary btn-sm qty-btn"
 onclick="updateQty('${item.id}',-1)">
-âˆ’
+−
 </button>
 
 <span class="mx-2 fw-bold">
@@ -625,7 +625,7 @@ onclick="updateQty('${item.id}',1)">
 </td>
 
 <td class="text-end fw-bold text-nowrap">
-â‚±${subtotal.toFixed(2)}
+₱${subtotal.toFixed(2)}
 </td>
 
 </tr>`;
@@ -912,14 +912,14 @@ rowsHtml+=`
 <tr>
 <td class="ps-3 text-muted">${idx+1}</td>
 <td class="fw-semibold text-dark">${escapeHtml(item.name)}${stockNote}</td>
-<td class="text-end">â‚±${price.toFixed(2)}</td>
+<td class="text-end">₱${price.toFixed(2)}</td>
 <td class="text-center"><span class="badge bg-light text-dark border">${qty}</span></td>
-<td class="text-end pe-3 fw-bold">â‚±${subtotal.toFixed(2)}</td>
+<td class="text-end pe-3 fw-bold">₱${subtotal.toFixed(2)}</td>
 </tr>`;
 });
 
 document.getElementById("reviewItemsBody").innerHTML=rowsHtml;
-document.getElementById("reviewItemCount").innerText=`${cart.length} item(s) â€¢ ${totalPcs} pc(s)`;
+document.getElementById("reviewItemCount").innerText=`${cart.length} item(s) • ${totalPcs} pc(s)`;
 document.getElementById("reviewTotalAmount").innerText=summary.total.toFixed(2);
 document.getElementById("reviewPaidAmount").innerText=summary.paid.toFixed(2);
 document.getElementById("reviewChangeAmount").innerText=summary.change.toFixed(2);

@@ -71,7 +71,7 @@ $pos = $stmt_pos->fetchAll(PDO::FETCH_ASSOC);
 
 <div class="container mt-5">
     <div class="d-flex justify-content-between align-items-center mb-4">
-        <h3>ðŸ“Š Transaction History</h3>
+        <h3>📊 Transaction History</h3>
          <a href="dashboard.php" class="btn btn-outline-secondary">Back to Dashboard</a>
     </div>
 <div class="container mt-4">
@@ -123,7 +123,7 @@ $pos = $stmt_pos->fetchAll(PDO::FETCH_ASSOC);
                             <tr>
                                 <td>#<?php echo $row['id']; ?></td>
                                 <td><?php echo htmlspecialchars($row['fullname']); ?></td>
-                                <td>â‚±<?php echo number_format($row['total_amount'], 2); ?></td>
+                                <td>₱<?php echo number_format($row['total_amount'], 2); ?></td>
                                 <td><span class="badge bg-primary text-uppercase"><?php echo $row['status']; ?></span></td>
                                 <td><?php echo date('M d, Y h:i A', strtotime($row['order_date'])); ?></td>
                                 <td>
@@ -157,9 +157,9 @@ $pos = $stmt_pos->fetchAll(PDO::FETCH_ASSOC);
                             <tr>
                                 <td>#<?php echo $row_pos['id']; ?></td>
                                 <td><?php echo htmlspecialchars($row_pos['cashier_name']); ?></td>
-                                <td class="fw-bold">â‚±<?php echo number_format($row_pos['total_amount'], 2); ?></td>
-                                <td>â‚±<?php echo number_format($row_pos['amount_paid'], 2); ?></td>
-                                <td>â‚±<?php echo number_format($row_pos['change_amount'], 2); ?></td>
+                                <td class="fw-bold">₱<?php echo number_format($row_pos['total_amount'], 2); ?></td>
+                                <td>₱<?php echo number_format($row_pos['amount_paid'], 2); ?></td>
+                                <td>₱<?php echo number_format($row_pos['change_amount'], 2); ?></td>
                                 <td><?php echo date('M d, Y h:i A', strtotime($row_pos['transaction_date'])); ?></td>
                                 <td>
                                     <button class="btn btn-primary btn-sm" onclick="viewPOSReceipt('<?php echo $row_pos['id']; ?>', '<?php echo $row_pos['cashier_name']; ?>', '<?php echo $row_pos['total_amount']; ?>')">
@@ -245,7 +245,7 @@ function showItems(encodedData, id, customer, total, status, proofOfPayment) {
             tr.innerHTML = `
                 <td>${name}</td>
                 <td class="text-center">x${qty}</td>
-                <td class="text-end">â‚±${subtotal.toLocaleString(undefined, {minimumFractionDigits: 2})}</td>
+                <td class="text-end">₱${subtotal.toLocaleString(undefined, {minimumFractionDigits: 2})}</td>
             `;
             list.appendChild(tr);
         });
@@ -259,22 +259,22 @@ function showItems(encodedData, id, customer, total, status, proofOfPayment) {
             breakdownHtml = `
                 <div class="d-flex justify-content-between small">
                     <span>SUBTOTAL:</span>
-                    <span>â‚±${calculatedTotal.toLocaleString(undefined, {minimumFractionDigits: 2})}</span>
+                    <span>₱${calculatedTotal.toLocaleString(undefined, {minimumFractionDigits: 2})}</span>
                 </div>
                 <div class="d-flex justify-content-between small text-success">
                     <span>DOWNPAYMENT (PAID):</span>
-                    <span>- â‚±${downpayment.toLocaleString(undefined, {minimumFractionDigits: 2})}</span>
+                    <span>- ₱${downpayment.toLocaleString(undefined, {minimumFractionDigits: 2})}</span>
                 </div>
                 <div class="d-flex justify-content-between fw-bold text-danger mt-1">
                     <span>BAL. TO COLLECT:</span>
-                    <span>â‚±${balance.toLocaleString(undefined, {minimumFractionDigits: 2})}</span>
+                    <span>₱${balance.toLocaleString(undefined, {minimumFractionDigits: 2})}</span>
                 </div>
             `;
         } else {
             breakdownHtml = `
                 <div class="d-flex justify-content-between fw-bold">
                     <span>TOTAL:</span>
-                    <span>â‚±${calculatedTotal.toLocaleString(undefined, {minimumFractionDigits: 2})}</span>
+                    <span>₱${calculatedTotal.toLocaleString(undefined, {minimumFractionDigits: 2})}</span>
                 </div>
             `;
         }
@@ -319,7 +319,7 @@ function viewPOSReceipt(id, cashier, total) {
                 tr.innerHTML = `
                     <td>${item.product_name}</td>
                     <td class="text-center">x${item.qty}</td>
-                    <td class="text-end">â‚±${parseFloat(item.subtotal).toLocaleString(undefined, {minimumFractionDigits: 2})}</td>
+                    <td class="text-end">₱${parseFloat(item.subtotal).toLocaleString(undefined, {minimumFractionDigits: 2})}</td>
                 `;
                 itemsTable.appendChild(tr);
             });
@@ -327,7 +327,7 @@ function viewPOSReceipt(id, cashier, total) {
             footerInfo.innerHTML = `
                 <div class="d-flex justify-content-between fw-bold">
                     <span>TOTAL:</span>
-                    <span>â‚±${parseFloat(total).toLocaleString(undefined, {minimumFractionDigits: 2})}</span>
+                    <span>₱${parseFloat(total).toLocaleString(undefined, {minimumFractionDigits: 2})}</span>
                 </div>
             `;
         } else {

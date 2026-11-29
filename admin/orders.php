@@ -103,7 +103,7 @@ if (isset($_POST['send_email_update'])) {
             $paymentBreakdownHtml = "
                 <div style='display:flex;justify-content:space-between;font-size:14px;font-weight:bold;margin-bottom:5px;'>
                     <span>TOTAL AMOUNT:</span>
-                    <span>â‚±" . number_format($totalAmt, 2) . "</span>
+                    <span>₱" . number_format($totalAmt, 2) . "</span>
                 </div>
                 <div style='color:#6c757d;font-size:13px;'>Cash on Delivery (Pay upon delivery)</div>
             ";
@@ -113,34 +113,34 @@ if (isset($_POST['send_email_update'])) {
             $paymentBreakdownHtml = "
                 <div style='display:flex;justify-content:space-between;font-size:14px;font-weight:bold;margin-bottom:5px;'>
                     <span>TOTAL AMOUNT:</span>
-                    <span>â‚±" . number_format($totalAmt, 2) . "</span>
+                    <span>₱" . number_format($totalAmt, 2) . "</span>
                 </div>
                 <div style='display:flex;justify-content:space-between;font-size:14px;color:#198754;font-weight:bold;margin-bottom:5px;'>
                     <span>PAID VIA {$paymentMethodName}:</span>
-                    <span>â‚±" . number_format($downpayment, 2) . "</span>
+                    <span>₱" . number_format($downpayment, 2) . "</span>
                 </div>
                 <div style='border-top:1px dashed #000;margin:8px 0;'></div>
                 <div style='display:flex;justify-content:space-between;font-size:14px;font-weight:bold;color:#dc3545;'>
                     <span>PAY UPON DELIVERY:</span>
-                    <span>â‚±" . number_format($balance, 2) . "</span>
+                    <span>₱" . number_format($balance, 2) . "</span>
                 </div>";
         } elseif ($paymentMethodName === 'GCASH' || $paymentMethodName === 'MAYA') {
             $paidAmount = isset($order['paid_amount']) ? (float)$order['paid_amount'] : $totalAmt;
             $paymentBreakdownHtml = "
                 <div style='display:flex;justify-content:space-between;font-size:14px;font-weight:bold;margin-bottom:5px;'>
                     <span>TOTAL AMOUNT:</span>
-                    <span>â‚±" . number_format($totalAmt, 2) . "</span>
+                    <span>₱" . number_format($totalAmt, 2) . "</span>
                 </div>
                 <div style='display:flex;justify-content:space-between;font-size:14px;color:#198754;font-weight:bold;margin-bottom:5px;'>
                     <span>PAID VIA {$paymentMethodName}:</span>
-                    <span>â‚±" . number_format($paidAmount, 2) . "</span>
+                    <span>₱" . number_format($paidAmount, 2) . "</span>
                 </div>
             ";
         } else {
             $paymentBreakdownHtml = "
                 <div style='display:flex;justify-content:space-between;font-size:14px;font-weight:bold;'>
                     <span>TOTAL AMOUNT:</span>
-                    <span>â‚±" . number_format($totalAmt, 2) . "</span>
+                    <span>₱" . number_format($totalAmt, 2) . "</span>
                 </div>
             ";
         }
@@ -168,7 +168,7 @@ if (isset($_POST['send_email_update'])) {
                 ?>
                     <tr>
                         <td style="padding:4px 0;"><?php echo htmlspecialchars($item['product_name']); ?> (x<?php echo $qty; ?>)</td>
-                        <td style="padding:4px 0;text-align:right;">â‚±<?php echo number_format($subtotal, 2); ?></td>
+                        <td style="padding:4px 0;text-align:right;">₱<?php echo number_format($subtotal, 2); ?></td>
                     </tr>
                 <?php } ?>
                 </tbody>
@@ -226,7 +226,7 @@ if (isset($_POST['send_email_update'])) {
             $refundEmailSection = "
                 <div style='background:#f8f9fa; padding:15px; border-radius:5px; margin:15px 0;'>
                     <p style='margin:0 0 10px 0;'><strong>Refund Details:</strong></p>
-                    <p style='margin:3px 0;'><strong>Refund Amount:</strong> â‚±" . number_format($refAmtEmail, 2) . "</p>
+                    <p style='margin:3px 0;'><strong>Refund Amount:</strong> ₱" . number_format($refAmtEmail, 2) . "</p>
                     <p style='margin:3px 0;'><strong>Reference Number:</strong> " . htmlspecialchars($order['refund_reference']) . "</p>
                     <br>
                     <p style='margin:0 0 5px 0;'><strong>Refund Proof:</strong></p>
@@ -260,9 +260,9 @@ if (isset($_POST['send_email_update'])) {
         if (strpos($payment_method, 'COD') !== false || strpos($payment_method, 'CASH ON DELIVERY') !== false) {
             $paymentReminderHtml = "
                 <div style='background:#fff3cd; padding:15px; border:1px solid #ffeeba; border-radius:5px; margin:20px 0;'>
-                    <h4 style='margin-top:0; color:#856404;'>ðŸ’µ Payment Reminder</h4>
+                    <h4 style='margin-top:0; color:#856404;'>💵 Payment Reminder</h4>
                     <p>Please prepare the <b>EXACT AMOUNT</b> upon delivery.</p>
-                    <p style='font-size:18px;'><b>Total Amount to Pay:</b> <span style='color:#d9534f;'>â‚±{$totalFormatted}</span></p>
+                    <p style='font-size:18px;'><b>Total Amount to Pay:</b> <span style='color:#d9534f;'>₱{$totalFormatted}</span></p>
                 </div>
             ";
         } elseif ($payment_method === 'GCASH' || $payment_method === 'MAYA') {
@@ -274,18 +274,18 @@ if (isset($_POST['send_email_update'])) {
 
                 $paymentReminderHtml = "
                     <div style='background:#fff3cd; padding:15px; border:1px solid #ffeeba; border-radius:5px; margin:20px 0;'>
-                        <h4 style='margin-top:0; color:#856404;'>ðŸ’³ Payment Status</h4>
+                        <h4 style='margin-top:0; color:#856404;'>💳 Payment Status</h4>
                         <p>Your <b>50% down payment</b> through <b>{$payment_method}</b> has been recorded.</p>
-                        <p><b>Total Order Amount:</b> â‚±{$totalFormatted}</p>
-                        <p style='color:#198754;'><b>50% Down Payment:</b> â‚±{$downFormatted}</p>
-                        <p style='color:#dc3545; font-size:18px; margin-bottom:0;'><b>Remaining Balance:</b> â‚±{$balanceFormatted}</p>
-                        <p>Please prepare <b>â‚±{$balanceFormatted}</b> upon delivery.</p>
+                        <p><b>Total Order Amount:</b> ₱{$totalFormatted}</p>
+                        <p style='color:#198754;'><b>50% Down Payment:</b> ₱{$downFormatted}</p>
+                        <p style='color:#dc3545; font-size:18px; margin-bottom:0;'><b>Remaining Balance:</b> ₱{$balanceFormatted}</p>
+                        <p>Please prepare <b>₱{$balanceFormatted}</b> upon delivery.</p>
                     </div>
                 ";
             } else {
                 $paymentReminderHtml = "
                     <div style='background:#d4edda; padding:15px; border:1px solid #c3e6cb; border-radius:5px; margin:20px 0;'>
-                        <h4 style='margin-top:0; color:#155724;'>âœ… Payment Status</h4>
+                        <h4 style='margin-top:0; color:#155724;'>✅ Payment Status</h4>
                         <p style='color:#155724; margin-bottom:0;'>Your order is <b>FULLY PAID</b> online through <b>{$payment_method}</b>. No payment is required upon delivery.</p>
                     </div>
                 ";
@@ -382,7 +382,7 @@ if (isset($_POST['update_status'])) {
     $chk_cancel_pre->execute([(string)$order_id]);
     if ($chk_cancel_pre->fetch(PDO::FETCH_ASSOC)) {
         $_SESSION['app_modal'] = [
-            'title' => 'Action Blocked â€” Pending Cancellation Request',
+            'title' => 'Action Blocked — Pending Cancellation Request',
             'message' => "This order has a pending cancellation request. Please approve or decline the cancellation request before proceeding with any order status updates.",
             'type' => 'warning'
         ];
@@ -465,7 +465,7 @@ if (isset($_POST['update_status'])) {
         if ($pending_cancel) {
             $pdo->rollBack();
             $_SESSION['app_modal'] = [
-                'title' => 'Action Blocked â€” Pending Cancellation Request',
+                'title' => 'Action Blocked — Pending Cancellation Request',
                 'message' => "This order has a pending cancellation request. Please approve or decline the cancellation request before proceeding with any order status updates.",
                 'type' => 'warning'
             ];
@@ -791,7 +791,7 @@ body{
 <div class="main-content">
 
     <div class="d-flex justify-content-between mb-3 shadow-sm p-3 bg-white rounded align-items-center">
-        <h4 class="mb-0 fs-5 fw-bold text-dark">ðŸ“¦ Orders Management</h4>
+        <h4 class="mb-0 fs-5 fw-bold text-dark">📦 Orders Management</h4>
     </div>
 
     <div class="table-responsive bg-white p-3 rounded shadow-sm">
@@ -820,7 +820,7 @@ body{
                     <td class="text-center"><strong><?php echo htmlspecialchars($row['fullname']); ?></strong></td>
                     
                     <td class="text-center">
-                        <div class="fw-bold">â‚±<?php echo number_format($row['total_amount'], 2); ?></div>
+                        <div class="fw-bold">₱<?php echo number_format($row['total_amount'], 2); ?></div>
                         <a href="javascript:void(0)" class="small text-primary text-decoration-none" onclick='viewReceipt(<?php echo json_encode($row); ?>)'>
                             <i class="bi bi-receipt"></i> View Receipt
                         </a>
@@ -1209,7 +1209,7 @@ function extractReferenceNumber(text) {
                     .replace(/\b\d{1,2}[\/\.-]\d{1,2}[\/\.-]\d{2,4}.*$/i, '')
                     .trim();
                 let nextClean = cleanNext.replace(/[^A-Za-z0-9]/g, '');
-                if (/^(?:Amount|PHP|â‚±|Date|Time|Sent|To|From|Fee)/i.test(nextLine)) break;
+                if (/^(?:Amount|PHP|₱|Date|Time|Sent|To|From|Fee)/i.test(nextLine)) break;
                 if (nextClean.length >= 8 && nextClean.length <= 30 && !isPhone(cleanNext)) {
                     return nextClean;
                 }
@@ -1317,18 +1317,18 @@ async function processRefundOCR(fileInput) {
             refInput.value = detectedRef;
             statusBox.classList.remove('alert-info', 'alert-danger', 'alert-warning');
             statusBox.classList.add('alert-success');
-            statusText.innerHTML = `âœ“ Reference Number successfully detected: <b>${escapeRefundOcrHtml(detectedRef)}</b>`;
+            statusText.innerHTML = `✓ Reference Number successfully detected: <b>${escapeRefundOcrHtml(detectedRef)}</b>`;
         } else {
             statusBox.classList.remove('alert-info', 'alert-success', 'alert-danger');
             statusBox.classList.add('alert-warning');
-            statusText.innerHTML = 'âš ï¸ Reference number not automatically detected. Please type it manually.';
+            statusText.innerHTML = '⚠️ Reference number not automatically detected. Please type it manually.';
         }
 
     } catch (error) {
         console.error("Refund OCR Error:", error);
         statusBox.classList.remove('alert-info', 'alert-success', 'alert-danger');
         statusBox.classList.add('alert-warning');
-        statusText.innerHTML = 'âš ï¸ OCR scanning failed. Please enter the reference number manually.';
+        statusText.innerHTML = '⚠️ OCR scanning failed. Please enter the reference number manually.';
     }
 }
 
@@ -1369,7 +1369,7 @@ function viewCustomer(data) {
     if (currentMOP === "GCASH" || currentMOP === "MAYA") {
         let referenceNumber = data.ref_no ? data.ref_no : "Not Provided";
         let paymentScheme = data.payment_scheme ? data.payment_scheme : 'full_payment';
-        let amountSent = data.paid_amount ? 'â‚±' + parseFloat(data.paid_amount).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2}) : "Not Provided";
+        let amountSent = data.paid_amount ? '₱' + parseFloat(data.paid_amount).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2}) : "Not Provided";
         let receiptDateTime = data.receiptdt ? data.receiptdt : "Not Provided";
         let sentToRecipient = data.sent_to ? data.sent_to : "Not Provided";
 
@@ -1455,7 +1455,7 @@ function viewReceipt(data) {
         itemsHtml += `
             <tr>
                 <td>${item.name} (x${qty})</td>
-                <td align="right">â‚±${subtotal.toFixed(2)}</td>
+                <td align="right">₱${subtotal.toFixed(2)}</td>
             </tr>
         `;
     });
@@ -1469,7 +1469,7 @@ function viewReceipt(data) {
         paymentBreakdownHtml = `
             <div class="d-flex justify-content-between small fw-bold mb-2">
                 <span>TOTAL AMOUNT:</span>
-                <span>â‚±${totalAmt.toFixed(2)}</span>
+                <span>₱${totalAmt.toFixed(2)}</span>
             </div>
             <div class="text-muted small">Cash on Delivery (Pay upon delivery)</div>
         `;
@@ -1480,16 +1480,16 @@ function viewReceipt(data) {
         paymentBreakdownHtml = `
             <div class="d-flex justify-content-between small fw-bold mb-1">
                 <span>TOTAL AMOUNT:</span>
-                <span>â‚±${totalAmt.toFixed(2)}</span>
+                <span>₱${totalAmt.toFixed(2)}</span>
             </div>
             <div class="d-flex justify-content-between small text-success fw-bold mb-1">
                 <span>PAID VIA ${paymentMethodName}:</span>
-                <span>â‚±${downpayment.toFixed(2)}</span>
+                <span>₱${downpayment.toFixed(2)}</span>
             </div>
             <div class="line"></div>
             <div class="d-flex justify-content-between small fw-bold text-danger">
                 <span>PAY UPON DELIVERY:</span>
-                <span>â‚±${balance.toFixed(2)}</span>
+                <span>₱${balance.toFixed(2)}</span>
             </div>
         `;
     } else if (paymentMethodName === 'GCASH' || paymentMethodName === 'MAYA') {
@@ -1499,11 +1499,11 @@ function viewReceipt(data) {
         paymentBreakdownHtml = `
             <div class="d-flex justify-content-between small fw-bold mb-1">
                 <span>TOTAL AMOUNT:</span>
-                <span>â‚±${totalAmt.toFixed(2)}</span>
+                <span>₱${totalAmt.toFixed(2)}</span>
             </div>
             <div class="d-flex justify-content-between small text-success fw-bold mb-1">
                 <span>PAID VIA ${paymentMethodName}:</span>
-                <span>â‚±${paidAmount.toFixed(2)}</span>
+                <span>₱${paidAmount.toFixed(2)}</span>
             </div>
         `;
 
@@ -1514,7 +1514,7 @@ function viewReceipt(data) {
         paymentBreakdownHtml = `
             <div class="d-flex justify-content-between small fw-bold">
                 <span>TOTAL AMOUNT:</span>
-                <span>â‚±${totalAmt.toFixed(2)}</span>
+                <span>₱${totalAmt.toFixed(2)}</span>
             </div>
         `;
     }

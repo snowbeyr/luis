@@ -216,7 +216,7 @@ body{
                 <div class="card-body">
                     <h6 class="text-muted">Total Completed Sales</h6>
                     <h3 class="text-primary fw-bold">
-                        â‚±<?= number_format($sales_data['total_sales'] ?? 0, 2); ?>
+                        ₱<?= number_format($sales_data['total_sales'] ?? 0, 2); ?>
                     </h3>
                 </div>
             </div>
@@ -271,7 +271,7 @@ body{
                         <tr>
                             <td>#<?= $row['id']; ?></td>
                             <td><?= htmlspecialchars($row['fullname'].' '.$row['surname']); ?></td>
-                            <td>â‚±<?= number_format($row['total_amount'], 2); ?></td>
+                            <td>₱<?= number_format($row['total_amount'], 2); ?></td>
                             <td>
                                 <span class="badge <?= $badge_class; ?>">
                                     <?= ucfirst($row['status']); ?>

@@ -144,13 +144,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['change_password'])) {
         $message = "Password must be at least 8 characters long.";
         $msg_type = "danger";
     } elseif (!preg_match('/[A-Z]/', $new_password)) {
-        $message = "Password must contain at least 1 uppercase letter (Aâ€“Z).";
+        $message = "Password must contain at least 1 uppercase letter (A–Z).";
         $msg_type = "danger";
     } elseif (!preg_match('/[a-z]/', $new_password)) {
-        $message = "Password must contain at least 1 lowercase letter (aâ€“z).";
+        $message = "Password must contain at least 1 lowercase letter (a–z).";
         $msg_type = "danger";
     } elseif (!preg_match('/[0-9]/', $new_password)) {
-        $message = "Password must contain at least 1 number (0â€“9).";
+        $message = "Password must contain at least 1 number (0–9).";
         $msg_type = "danger";
     } elseif (!preg_match('/[\W_]/', $new_password)) {
         $message = "Password must contain at least 1 special character (!@#$%^&*).";
@@ -472,7 +472,7 @@ try {
         }
 
         .password-checklist li::before {
-            content: "â€¢";
+            content: "•";
             font-size: 1.1rem;
             line-height: 1;
         }
@@ -483,7 +483,7 @@ try {
         }
 
         .password-checklist li.valid::before {
-            content: "âœ“";
+            content: "✓";
         }
 
         .password-checklist li.invalid {
@@ -491,7 +491,7 @@ try {
         }
 
         .password-checklist li.invalid::before {
-            content: "âœ•";
+            content: "✕";
         }
     </style>
 </head>
@@ -505,7 +505,7 @@ try {
             </a>
             <div class="ms-auto d-flex align-items-center gap-3">
                 <a href="cart.php" class="btn btn-warning btn-sm position-relative fw-semibold">
-                    ðŸ›’ Cart
+                    🛒 Cart
                     <?php
                     $cartCount = isset($_SESSION['cart']) ? count($_SESSION['cart']) : 0;
                     if ($cartCount > 0) {
@@ -716,9 +716,9 @@ try {
                                 <!-- Real-time Checklist Validation (identical to forgot password and registration) -->
                                 <ul class="password-checklist mt-2" id="newPasswordChecklist">
                                     <li id="pwLenReq">At least 8 characters</li>
-                                    <li id="pwUpperReq">At least 1 uppercase letter (Aâ€“Z)</li>
-                                    <li id="pwLowerReq">At least 1 lowercase letter (aâ€“z)</li>
-                                    <li id="pwNumReq">At least 1 number (0â€“9)</li>
+                                    <li id="pwUpperReq">At least 1 uppercase letter (A–Z)</li>
+                                    <li id="pwLowerReq">At least 1 lowercase letter (a–z)</li>
+                                    <li id="pwNumReq">At least 1 number (0–9)</li>
                                     <li id="pwSpecReq">At least 1 special character (!@#$%^&*)</li>
                                     <li id="pwSpaceReq">No spaces allowed</li>
                                 </ul>
@@ -973,10 +973,10 @@ try {
                 matchEl.textContent = '';
                 matchEl.className = 'small mt-1 text-muted';
             } else if (confirmPwInput.value === newPwInput.value) {
-                matchEl.textContent = 'âœ“ Passwords match';
+                matchEl.textContent = '✓ Passwords match';
                 matchEl.className = 'small mt-1 text-success fw-semibold';
             } else {
-                matchEl.textContent = 'âœ• Passwords do not match';
+                matchEl.textContent = '✕ Passwords do not match';
                 matchEl.className = 'small mt-1 text-danger fw-semibold';
             }
         }

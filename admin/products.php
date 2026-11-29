@@ -797,7 +797,7 @@ if ($current_view === 'shared_stock') {
         $unlinked_items[] = [
             'type' => 'product',
             'value' => 'p_' . $p['id'],
-            'label' => "[Product] " . $p['product_name'] . ($var_count > 0 ? " (Base Product)" : " (Standalone)") . " - â‚±" . number_format($p['price'], 2) . " (Stock: {$p['stock']})"
+            'label' => "[Product] " . $p['product_name'] . ($var_count > 0 ? " (Base Product)" : " (Standalone)") . " - ₱" . number_format($p['price'], 2) . " (Stock: {$p['stock']})"
         ];
     }
 
@@ -815,7 +815,7 @@ if ($current_view === 'shared_stock') {
         $unlinked_items[] = [
             'type' => 'variant',
             'value' => 'v_' . $v['id'],
-            'label' => "[Variant] " . collapseDuplicateVariantPrefix($v['variant_name']) . " - â‚±" . number_format($v['price'], 2) . " (Stock: {$v['stock']})"
+            'label' => "[Variant] " . collapseDuplicateVariantPrefix($v['variant_name']) . " - ₱" . number_format($v['price'], 2) . " (Stock: {$v['stock']})"
         ];
     }
 
@@ -1921,7 +1921,7 @@ if ($current_view === 'shared_stock') {
                                                     <small class="text-muted"><?= htmlspecialchars($sub_label); ?></small>
                                                 </td>
                                                 <td data-label="Unit Label"><?= htmlspecialchars($clean_unit_label); ?></td>
-                                                <td data-label="Selling Price" class="fw-bold text-success">â‚±<?= number_format(floatval($price), 2); ?></td>
+                                                <td data-label="Selling Price" class="fw-bold text-success">₱<?= number_format(floatval($price), 2); ?></td>
                                                 <td data-label="Available Units" class="text-center">
                                                     <span class="badge <?= $current_sellable > 0 ? 'bg-success-subtle text-success border border-success-subtle' : 'bg-danger-subtle text-danger border border-danger-subtle'; ?> rounded-pill px-3 py-1.5 fw-bold" style="font-size: 0.85rem;">
                                                         <?= htmlspecialchars($sellable_str); ?>
@@ -2433,7 +2433,7 @@ if ($current_view === 'shared_stock') {
                                             </td>
 
                                             <td class="fw-semibold text-dark">
-                                                â‚±<?= number_format((float) $row['price'], 2); ?>
+                                                ₱<?= number_format((float) $row['price'], 2); ?>
                                             </td>
 
                                             <td>
@@ -2791,11 +2791,11 @@ if ($current_view === 'shared_stock') {
 
                             <div class="row g-2 mb-3">
                                 <div class="col-6">
-                                    <label class="form-label fw-semibold">Cost Price (â‚±)</label>
+                                    <label class="form-label fw-semibold">Cost Price (₱)</label>
                                     <input type="number" name="cost_price" step="0.01" min="0" class="form-control" value="0.00" required>
                                 </div>
                                 <div class="col-6">
-                                    <label class="form-label fw-semibold">Selling Price (â‚±) <span class="text-danger">*</span></label>
+                                    <label class="form-label fw-semibold">Selling Price (₱) <span class="text-danger">*</span></label>
                                     <input type="number" name="price" step="0.01" min="0" class="form-control" placeholder="0.00" required>
                                 </div>
                             </div>
@@ -2857,11 +2857,11 @@ if ($current_view === 'shared_stock') {
 
                             <div class="row g-2 mb-3">
                                 <div class="col-6">
-                                    <label class="form-label fw-semibold">Cost Price (â‚±)</label>
+                                    <label class="form-label fw-semibold">Cost Price (₱)</label>
                                     <input type="number" name="cost_price" id="editProd_costPrice" step="0.01" min="0" class="form-control" required>
                                 </div>
                                 <div class="col-6">
-                                    <label class="form-label fw-semibold">Selling Price (â‚±) <span class="text-danger">*</span></label>
+                                    <label class="form-label fw-semibold">Selling Price (₱) <span class="text-danger">*</span></label>
                                     <input type="number" name="price" id="editProd_price" step="0.01" min="0" class="form-control" required>
                                 </div>
                             </div>
@@ -2939,11 +2939,11 @@ if ($current_view === 'shared_stock') {
 
                             <div class="row g-2 mb-3">
                                 <div class="col-6">
-                                    <label class="form-label fw-semibold">Cost Price (â‚±)</label>
+                                    <label class="form-label fw-semibold">Cost Price (₱)</label>
                                     <input type="number" name="cost_price" id="editVar_costPrice" step="0.01" min="0" class="form-control" required>
                                 </div>
                                 <div class="col-6">
-                                    <label class="form-label fw-semibold">Selling Price (â‚±) <span class="text-danger">*</span></label>
+                                    <label class="form-label fw-semibold">Selling Price (₱) <span class="text-danger">*</span></label>
                                     <input type="number" name="price" id="editVar_price" step="0.01" min="0" class="form-control" required>
                                 </div>
                             </div>
@@ -3126,7 +3126,7 @@ if ($current_view === 'shared_stock') {
                                 <div class="col-6">
                                     <div class="p-3 bg-light rounded-3 border h-100">
                                         <div class="text-uppercase text-muted fw-bold" style="font-size: 0.72rem;">Price</div>
-                                        <div id="detail_price" class="fw-bold text-success fs-5 mt-1">â‚±0.00</div>
+                                        <div id="detail_price" class="fw-bold text-success fs-5 mt-1">₱0.00</div>
                                     </div>
                                 </div>
                                 <div class="col-6">
@@ -3288,7 +3288,7 @@ if ($current_view === 'shared_stock') {
             document.getElementById('detail_category').textContent = item.category || 'Uncategorized';
 
             const priceNum = Number(item.price || 0);
-            document.getElementById('detail_price').textContent = 'â‚±' + priceNum.toLocaleString('en-PH', {
+            document.getElementById('detail_price').textContent = '₱' + priceNum.toLocaleString('en-PH', {
                 minimumFractionDigits: 2,
                 maximumFractionDigits: 2
             });

@@ -67,7 +67,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     if ($stmt->execute([$username, $fullname, $phone_number, $email, $hashedPassword, $role])) {
                         $success = "Account successfully created.";
 
-                        // â”€â”€â”€ AUDIT TRAIL LOG FOR ADD ACCOUNT â”€â”€â”€
+                        // ─── AUDIT TRAIL LOG FOR ADD ACCOUNT ───
                         $auditAction = "Add Account";
                         $details = "Admin created a new account: {$username} ({$role})";
                         $ipAddress = $_SERVER['REMOTE_ADDR'] ?? 'N/A';
@@ -102,7 +102,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     if ($stmt->execute([$defaultPasswordHash, $userId])) {
                         $success = "Password for account '{$targetUsername}' has been successfully reset to 'password'.";
 
-                        // â”€â”€â”€ AUDIT TRAIL LOG FOR RESET PASSWORD â”€â”€â”€
+                        // ─── AUDIT TRAIL LOG FOR RESET PASSWORD ───
                         $auditAction = "Reset Password";
                         $details = "Admin reset password to default for account: {$targetUsername} (ID: {$userId})";
                         $ipAddress = $_SERVER['REMOTE_ADDR'] ?? 'N/A';
@@ -140,7 +140,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     if ($stmt->execute([$userId])) {
                         $success = "Account successfully archived.";
 
-                        // â”€â”€â”€ AUDIT TRAIL LOG FOR ARCHIVE ACCOUNT â”€â”€â”€
+                        // ─── AUDIT TRAIL LOG FOR ARCHIVE ACCOUNT ───
                         $auditAction = "Archive Account";
                         $details = "Admin archived account: {$targetUsername} (ID: {$userId})";
                         $ipAddress = $_SERVER['REMOTE_ADDR'] ?? 'N/A';
@@ -176,7 +176,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     if ($stmt->execute([$userId])) {
                         $success = "Account successfully unarchived and restored to active status.";
 
-                        // â”€â”€â”€ AUDIT TRAIL LOG FOR UNARCHIVE ACCOUNT â”€â”€â”€
+                        // ─── AUDIT TRAIL LOG FOR UNARCHIVE ACCOUNT ───
                         $auditAction = "Unarchive Account";
                         $details = "Admin unarchived account: {$targetUsername} (ID: {$userId})";
                         $ipAddress = $_SERVER['REMOTE_ADDR'] ?? 'N/A';

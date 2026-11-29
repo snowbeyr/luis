@@ -896,7 +896,7 @@ foreach ($allOrders as $o) {
                     <i class="bi bi-arrow-left me-1"></i> Back to Shop
                 </a>
                 <a href="cart.php" class="btn btn-warning btn-sm position-relative fw-semibold">
-                    ðŸ›’ Cart
+                    🛒 Cart
                     <?php
                     $cartCount = isset($_SESSION['cart']) ? count($_SESSION['cart']) : 0;
                     if ($cartCount > 0) {
@@ -1083,7 +1083,7 @@ foreach ($allOrders as $o) {
                             <div class="order-card-header">
                                 <div class="d-flex align-items-center gap-2">
                                     <strong class="text-dark">Order #<?php echo $order['id']; ?></strong>
-                                    <span class="text-muted small">â€¢</span>
+                                    <span class="text-muted small">•</span>
                                     <span class="text-muted small">
                                         <i class="bi bi-clock me-1"></i><?php echo htmlspecialchars((string)($order['order_date_display'] ?? date('M d, Y h:i A', strtotime($order['order_date']))), ENT_QUOTES, 'UTF-8'); ?>
                                     </span>
@@ -1111,8 +1111,8 @@ foreach ($allOrders as $o) {
                                             </div>
 
                                             <div class="text-end">
-                                                <div class="fw-bold text-dark fs-6">â‚±<?php echo $item['subtotal_formatted']; ?></div>
-                                                <small class="text-muted">â‚±<?php echo $item['price_formatted']; ?> each</small>
+                                                <div class="fw-bold text-dark fs-6">₱<?php echo $item['subtotal_formatted']; ?></div>
+                                                <small class="text-muted">₱<?php echo $item['price_formatted']; ?> each</small>
                                             </div>
                                         </div>
                                     <?php endforeach; ?>
@@ -1138,7 +1138,7 @@ foreach ($allOrders as $o) {
                                 <div class="text-end d-flex align-items-center gap-3">
                                     <div>
                                         <span class="small text-muted">Order Total: </span>
-                                        <span class="fw-bold text-danger fs-5">â‚±<?php echo number_format((float) ($order['total_amount'] ?? 0), 2); ?></span>
+                                        <span class="fw-bold text-danger fs-5">₱<?php echo number_format((float) ($order['total_amount'] ?? 0), 2); ?></span>
                                     </div>
 
                                     <!-- Action Buttons -->
@@ -1206,7 +1206,7 @@ foreach ($allOrders as $o) {
                                                 <i class="bi bi-x-circle-fill text-danger me-1"></i>
                                                 <strong class="text-dark">Order Cancelled (<?php echo htmlspecialchars($cancelModeLabel); ?>)</strong>
                                                 <?php if ($cancelReasonTxt !== ''): ?>
-                                                    <span class="ms-1">â€¢ Reason: <?php echo htmlspecialchars($cancelReasonTxt, ENT_QUOTES, 'UTF-8'); ?></span>
+                                                    <span class="ms-1">• Reason: <?php echo htmlspecialchars($cancelReasonTxt, ENT_QUOTES, 'UTF-8'); ?></span>
                                                 <?php endif; ?>
                                             </div>
                                             <?php if ($cancelTimeStr !== ''): ?>
@@ -1356,7 +1356,7 @@ foreach ($allOrders as $o) {
                         <div class="delivery-address-content">
                             <div class="d-flex align-items-center gap-2">
                                 <strong class="text-dark fs-6" id="mdlCustomerName"></strong>
-                                <span class="text-muted small">â€¢</span>
+                                <span class="text-muted small">•</span>
                                 <span class="text-secondary small fw-semibold" id="mdlContactNumber"></span>
                             </div>
                             <div class="text-dark small mt-1" id="mdlFullAddress"></div>
@@ -1400,12 +1400,12 @@ foreach ($allOrders as $o) {
                                     <tbody>
                                         <tr>
                                             <td class="text-muted">Merchandise Subtotal:</td>
-                                            <td class="text-end fw-semibold text-dark">â‚±<span id="mdlSubtotal">0.00</span></td>
+                                            <td class="text-end fw-semibold text-dark">₱<span id="mdlSubtotal">0.00</span></td>
                                         </tr>
                                         <tr class="border-top">
                                             <td class="fw-bold text-dark pt-2">Order Total:</td>
                                             <td class="text-end pt-2">
-                                                <span class="fw-bold text-danger fs-5">â‚±<span id="mdlTotalAmount">0.00</span></span>
+                                                <span class="fw-bold text-danger fs-5">₱<span id="mdlTotalAmount">0.00</span></span>
                                             </td>
                                         </tr>
                                     </tbody>
@@ -1618,12 +1618,12 @@ foreach ($allOrders as $o) {
                         <div class="flex-grow-1 overflow-hidden">
                             <h6 class="fw-bold mb-1 text-truncate text-dark" style="font-size: 0.95rem;">${it.name || 'Hardware Item'}</h6>
                             <div class="text-muted small">
-                                Unit Price: â‚±${it.price_formatted} &nbsp;â€¢&nbsp; 
+                                Unit Price: ₱${it.price_formatted} &nbsp;•&nbsp; 
                                 <span class="badge bg-light text-dark border">x${it.qty}</span>
                             </div>
                         </div>
                         <div class="text-end">
-                            <strong class="text-dark fs-6">â‚±${it.subtotal_formatted}</strong>
+                            <strong class="text-dark fs-6">₱${it.subtotal_formatted}</strong>
                         </div>
                     `;
                     itemsContainer.appendChild(row);
@@ -1726,7 +1726,7 @@ foreach ($allOrders as $o) {
                 itemsHtml += `
                     <tr>
                         <td style="padding: 2px 0; vertical-align: top;">${it.name} (x${it.qty})</td>
-                        <td align="right" style="padding: 2px 0; vertical-align: top; white-space: nowrap;">â‚±${it.subtotal_formatted}</td>
+                        <td align="right" style="padding: 2px 0; vertical-align: top; white-space: nowrap;">₱${it.subtotal_formatted}</td>
                     </tr>
                 `;
             });
@@ -1740,7 +1740,7 @@ foreach ($allOrders as $o) {
                 paymentBreakdownHtml = `
                     <div class="d-flex justify-content-between small fw-bold mb-1">
                         <span>TOTAL AMOUNT:</span>
-                        <span>â‚±${totalAmt.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}</span>
+                        <span>₱${totalAmt.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}</span>
                     </div>
                 `;
             } else if (totalAmt >= 5000 && paymentScheme.includes('50')) {
@@ -1749,16 +1749,16 @@ foreach ($allOrders as $o) {
                 paymentBreakdownHtml = `
                     <div class="d-flex justify-content-between small fw-bold mb-1">
                         <span>TOTAL AMOUNT:</span>
-                        <span>â‚±${totalAmt.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}</span>
+                        <span>₱${totalAmt.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}</span>
                     </div>
                     <div class="d-flex justify-content-between small fw-bold mb-1">
                         <span>PAID VIA ${paymentMethodName}:</span>
-                        <span>â‚±${downpayment.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}</span>
+                        <span>₱${downpayment.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}</span>
                     </div>
                     <div class="line"></div>
                     <div class="d-flex justify-content-between small fw-bold">
                         <span>PAY UPON DELIVERY:</span>
-                        <span>â‚±${balance.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}</span>
+                        <span>₱${balance.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}</span>
                     </div>
                 `;
             } else if (paymentMethodName === 'GCASH' || paymentMethodName === 'MAYA') {
@@ -1766,11 +1766,11 @@ foreach ($allOrders as $o) {
                 paymentBreakdownHtml = `
                     <div class="d-flex justify-content-between small fw-bold mb-1">
                         <span>TOTAL AMOUNT:</span>
-                        <span>â‚±${totalAmt.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}</span>
+                        <span>₱${totalAmt.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}</span>
                     </div>
                     <div class="d-flex justify-content-between small fw-bold mb-1">
                         <span>PAID VIA ${paymentMethodName}:</span>
-                        <span>â‚±${paidAmount.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}</span>
+                        <span>₱${paidAmount.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}</span>
                     </div>
                 `;
                 if (order.ref_no) {
@@ -1780,7 +1780,7 @@ foreach ($allOrders as $o) {
                 paymentBreakdownHtml = `
                     <div class="d-flex justify-content-between small fw-bold">
                         <span>TOTAL AMOUNT:</span>
-                        <span>â‚±${totalAmt.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}</span>
+                        <span>₱${totalAmt.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}</span>
                     </div>
                 `;
             }

@@ -128,12 +128,12 @@ $totalProfit = ($online_res['profit'] ?? 0) + ($pos_res['profit'] ?? 0);
             <?php if($view_type == 'sales'): ?>
                 <div class="card p-4 stat-card bg-primary text-white border-0">
                     <small class="text-uppercase fw-bold opacity-75">Estimated Total Sales</small>
-                    <h1 class="fw-bold mb-0">â‚±<?php echo number_format($totalSales, 2); ?></h1>
+                    <h1 class="fw-bold mb-0">₱<?php echo number_format($totalSales, 2); ?></h1>
                 </div>
             <?php else: ?>
                 <div class="card p-4 stat-card bg-success text-white border-0" style="border-left-color: #1b5e20 !important;">
                     <small class="text-uppercase fw-bold opacity-75">Estimated Total Profit</small>
-                    <h1 class="fw-bold mb-0">â‚±<?php echo number_format($totalProfit, 2); ?></h1>
+                    <h1 class="fw-bold mb-0">₱<?php echo number_format($totalProfit, 2); ?></h1>
                 </div>
             <?php endif; ?>
         </div>
@@ -165,7 +165,7 @@ $totalProfit = ($online_res['profit'] ?? 0) + ($pos_res['profit'] ?? 0);
                                         <span class="badge badge-walkin px-3 py-2">Walk-in</span>
                                     <?php endif; ?>
                                 </td>
-                                <td class="text-end fw-bold">â‚±<?php echo number_format($row['total_amount'], 2); ?></td>
+                                <td class="text-end fw-bold">₱<?php echo number_format($row['total_amount'], 2); ?></td>
                                 <td class="text-center text-muted small">
                                     <?php echo date('M d, Y', strtotime($row['date_recorded'])); ?><br>
                                     <?php echo date('h:i A', strtotime($row['date_recorded'])); ?>

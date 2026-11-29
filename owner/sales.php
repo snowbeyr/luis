@@ -262,7 +262,7 @@ body{
         <div class="col-12 col-sm-6 col-md-4 col-lg-3">
             <div class="card card-counter bg-white p-3 border-start border-primary border-4 h-100">
                 <div class="text-muted small fw-bold text-uppercase">Total Sales</div>
-                <div class="fs-4 fw-bold text-primary mt-1">â‚±<?=number_format($grand_total_sales, 2)?></div>
+                <div class="fs-4 fw-bold text-primary mt-1">₱<?=number_format($grand_total_sales, 2)?></div>
             </div>
         </div>
     </div>
@@ -290,7 +290,7 @@ body{
                             <td>#<?=$row['id']?></td>
                             <td><?=htmlspecialchars($row['customer'])?></td>
                             <td><?=$row['type']?></td>
-                            <td>â‚±<?=number_format($row['sales'], 2)?></td>
+                            <td>₱<?=number_format($row['sales'], 2)?></td>
                             <td><?=date('M d, Y h:i A', strtotime($row['date']))?></td>
                         </tr>
                         <?php } ?>
