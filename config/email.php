@@ -20,8 +20,8 @@ if (empty($_ENV['SMTP_USER']) && empty($_ENV['BREVO_API_KEY'])) {
 
 /**
  * Sends system emails using multi-driver support:
- * 1. Gmail SMTP (PHPMailer) - Immune to Brevo's IP address whitelist locks
- * 2. Brevo API (Fallback)
+ * 1. Brevo API (HTTPS port 443 - reliable on cloud hosts like Render)
+ * 2. SMTP via PHPMailer (Brevo SMTP Relay or custom SMTP fallback)
  * 3. Resend API (Fallback)
  */
 function sendSystemEmail(string $toEmail, string $toName, string $subject, string $htmlBody): array
@@ -34,62 +34,10 @@ function sendSystemEmail(string $toEmail, string $toName, string $subject, strin
     $senderName = 'R. Taipan Hardware';
     $errors = [];
 
-    // Load environment variables with fallback defaults
-    $smtpHost   = $_ENV['SMTP_HOST'] ?? (getenv('SMTP_HOST') ?: 'smtp.gmail.com');
-    $smtpUser   = $_ENV['SMTP_USER'] ?? (getenv('SMTP_USER') ?: 'renzf2016@gmail.com');
-    $smtpPass   = $_ENV['SMTP_PASS'] ?? (getenv('SMTP_PASS') ?: 'xfoxzotxmuohglwo');
-    $smtpPort   = (int) ($_ENV['SMTP_PORT'] ?? (getenv('SMTP_PORT') ?: 587));
-    $smtpSecure = strtolower(trim((string) ($_ENV['SMTP_SECURE'] ?? (getenv('SMTP_SECURE') ?: 'tls'))));
+    $brevoKey = trim((string) ($_ENV['BREVO_API_KEY'] ?? (getenv('BREVO_API_KEY') ?: '')));
+    $brevoSenderEmail = trim((string) ($_ENV['BREVO_SENDER_EMAIL'] ?? (getenv('BREVO_SENDER_EMAIL') ?: 'rtaipancss@gmail.com')));
 
-    // 1. PRIMARY: Try PHPMailer (Gmail SMTP)
-    if (!empty($smtpUser) && !empty($smtpPass)) {
-        try {
-            if (!class_exists('PHPMailer\PHPMailer\PHPMailer')) {
-                if (file_exists(__DIR__ . '/../libs/src/PHPMailer.php')) {
-                    require_once __DIR__ . '/../libs/src/Exception.php';
-                    require_once __DIR__ . '/../libs/src/PHPMailer.php';
-                    require_once __DIR__ . '/../libs/src/SMTP.php';
-                }
-            }
-
-            if (class_exists('PHPMailer\PHPMailer\PHPMailer')) {
-                $mail = new PHPMailer(true);
-                $mail->isSMTP();
-                $mail->Host       = $smtpHost;
-                $mail->SMTPAuth   = true;
-                $mail->Username   = $smtpUser;
-                $mail->Password   = $smtpPass;
-                $mail->Port       = $smtpPort;
-                $mail->Timeout    = 8;
-                
-                if ($smtpSecure === 'ssl' || $smtpPort === 465) {
-                    $mail->SMTPSecure = PHPMailer::ENCRYPTION_SMTPS;
-                } else {
-                    $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
-                }
-
-                $mail->setFrom($smtpUser, $senderName);
-                $mail->addAddress($toEmail, !empty($toName) ? $toName : $toEmail);
-                $mail->isHTML(true);
-                $mail->CharSet = 'UTF-8';
-                $mail->Subject = $subject;
-                $mail->Body    = $htmlBody;
-                $mail->AltBody = strip_tags($htmlBody);
-
-                if ($mail->send()) {
-                    return ['success' => true, 'error' => ''];
-                }
-            }
-        } catch (Throwable $e) {
-            $errors[] = 'SMTP Error: ' . $e->getMessage();
-            error_log('PHPMailer SMTP Error: ' . $e->getMessage());
-        }
-    }
-
-    // 2. FALLBACK 1: Brevo API
-    $brevoKey = $_ENV['BREVO_API_KEY'] ?? getenv('BREVO_API_KEY');
-    $brevoSenderEmail = $_ENV['BREVO_SENDER_EMAIL'] ?? (getenv('BREVO_SENDER_EMAIL') ?: 'renzf2016@gmail.com');
-
+    // 1. PRIMARY: Brevo API
     if (!empty($brevoKey)) {
         try {
             $url = 'https://api.brevo.com/v3/smtp/email';
@@ -134,6 +82,61 @@ function sendSystemEmail(string $toEmail, string $toName, string $subject, strin
             }
         } catch (Throwable $e) {
             $errors[] = 'Brevo Exception: ' . $e->getMessage();
+        }
+    }
+
+    // 2. FALLBACK 1: PHPMailer SMTP (Brevo SMTP Relay or custom SMTP)
+    $smtpHost   = trim((string) ($_ENV['SMTP_HOST'] ?? (getenv('SMTP_HOST') ?: 'smtp-relay.brevo.com')));
+    $smtpUser   = trim((string) ($_ENV['SMTP_USER'] ?? (getenv('SMTP_USER') ?: '')));
+    $smtpPass   = trim((string) ($_ENV['SMTP_PASS'] ?? (getenv('SMTP_PASS') ?: '')));
+    $smtpPort   = (int) ($_ENV['SMTP_PORT'] ?? (getenv('SMTP_PORT') ?: 587));
+    $smtpSecure = strtolower(trim((string) ($_ENV['SMTP_SECURE'] ?? (getenv('SMTP_SECURE') ?: 'tls'))));
+    $smtpFromEmail = trim((string) ($_ENV['SMTP_FROM_EMAIL'] ?? (getenv('SMTP_FROM_EMAIL') ?: '')));
+    if ($smtpFromEmail === '') {
+        $smtpFromEmail = filter_var($brevoSenderEmail, FILTER_VALIDATE_EMAIL) ? $brevoSenderEmail : $smtpUser;
+    }
+
+    if (!empty($smtpHost) && !empty($smtpUser) && !empty($smtpPass)) {
+        try {
+            if (!class_exists('PHPMailer\PHPMailer\PHPMailer')) {
+                if (file_exists(__DIR__ . '/../libs/src/PHPMailer.php')) {
+                    require_once __DIR__ . '/../libs/src/Exception.php';
+                    require_once __DIR__ . '/../libs/src/PHPMailer.php';
+                    require_once __DIR__ . '/../libs/src/SMTP.php';
+                }
+            }
+
+            if (class_exists('PHPMailer\PHPMailer\PHPMailer')) {
+                $mail = new PHPMailer(true);
+                $mail->isSMTP();
+                $mail->Host       = $smtpHost;
+                $mail->SMTPAuth   = true;
+                $mail->Username   = $smtpUser;
+                $mail->Password   = $smtpPass;
+                $mail->Port       = $smtpPort;
+                $mail->Timeout    = 8;
+
+                if ($smtpSecure === 'ssl' || $smtpPort === 465) {
+                    $mail->SMTPSecure = PHPMailer::ENCRYPTION_SMTPS;
+                } else {
+                    $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
+                }
+
+                $mail->setFrom($smtpFromEmail, $senderName);
+                $mail->addAddress($toEmail, !empty($toName) ? $toName : $toEmail);
+                $mail->isHTML(true);
+                $mail->CharSet = 'UTF-8';
+                $mail->Subject = $subject;
+                $mail->Body    = $htmlBody;
+                $mail->AltBody = strip_tags($htmlBody);
+
+                if ($mail->send()) {
+                    return ['success' => true, 'error' => ''];
+                }
+            }
+        } catch (Throwable $e) {
+            $errors[] = 'SMTP Error: ' . $e->getMessage();
+            error_log('PHPMailer SMTP Error: ' . $e->getMessage());
         }
     }
 
