@@ -27,6 +27,7 @@ $online_orders = $online_orders_stmt->fetchAll(PDO::FETCH_ASSOC);
     <link rel="icon" type="image/png" href="../assets/favicon.png?v=20261129">
     <link rel="shortcut icon" type="image/png" href="../assets/favicon.png?v=20261129">
     <link rel="apple-touch-icon" href="../assets/favicon.png?v=20261129">
+    <script src="../assets/js/receipt_datetime.js?v=20261129"></script>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
     <style>
@@ -212,7 +213,7 @@ Contact: 0907 456 5632
 (ONLINE ORDER)</span>
 --------------------------------
 ${formatLine("Order ID:", "#" + data.id)}
-${formatLine("Date:", data.order_date || 'N/A')}
+${formatLine("Date:", formatReceiptDateTime(data.order_date))}
 Customer: ${customerName}
 Contact : ${data.contact_number || 'N/A'}
 Address : ${fullAddress}

@@ -656,6 +656,7 @@ try {
     <link rel="icon" type="image/png" href="../assets/favicon.png?v=20261129">
     <link rel="shortcut icon" type="image/png" href="../assets/favicon.png?v=20261129">
     <link rel="apple-touch-icon" href="../assets/favicon.png?v=20261129">
+    <script src="../assets/js/receipt_datetime.js?v=20261129"></script>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
@@ -1549,7 +1550,7 @@ function viewReceipt(data) {
         </div>
 
         <p class="small mb-1"><b>Order ID:</b> #${data.id}</p>
-        <p class="small mb-1"><b>Date:</b> ${data.order_date}</p>
+        <p class="small mb-1"><b>Date:</b> ${formatReceiptDateTime(data.order_date)}</p>
         <p class="small mb-1"><b>Customer:</b> ${data.fullname} ${data.surname}</p>
         <p class="small mb-1"><b>Contact:</b> ${data.contact_number}</p>
         <p class="small mb-1"><b>Address:</b> ${data.full_address}</p>

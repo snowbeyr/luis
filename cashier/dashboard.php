@@ -124,6 +124,7 @@ function resolveProductImage($raw_image) {
     <link rel="icon" type="image/png" href="../assets/favicon.png?v=20261129">
     <link rel="shortcut icon" type="image/png" href="../assets/favicon.png?v=20261129">
     <link rel="apple-touch-icon" href="../assets/favicon.png?v=20261129">
+    <script src="../assets/js/receipt_datetime.js?v=20261129"></script>
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
 <style>
@@ -693,12 +694,7 @@ function printReceipt(transactionId){
         cartHTML += `<b>${name}</b>\n${qtyPrice}${spaceStr}<b>${subStr}</b>\n`;
     });
 
-    let today = new Date();
-    let formattedDate = today.toLocaleDateString("en-PH", {
-        year: "numeric", month: "2-digit", day: "2-digit"
-    }) + " " + today.toLocaleTimeString("en-PH", {
-        hour: "2-digit", minute: "2-digit", second: "2-digit"
-    });
+    let formattedDate = formatReceiptDateTime(new Date());
 
     let cashierName = <?php echo json_encode($_SESSION['username']); ?>;
     let soldTo = document.getElementById("customerName").value.trim() || "Walk-in Customer";

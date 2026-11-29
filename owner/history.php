@@ -55,6 +55,7 @@ function renderHistoryOrderStatusBadge(?string $status): string {
     <link rel="icon" type="image/png" href="../assets/favicon.png?v=20261129">
     <link rel="shortcut icon" type="image/png" href="../assets/favicon.png?v=20261129">
     <link rel="apple-touch-icon" href="../assets/favicon.png?v=20261129">
+    <script src="../assets/js/receipt_datetime.js?v=20261129"></script>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
     <style>
@@ -521,7 +522,7 @@ function viewOnlineItems(data) {
             </div>
 
             <p class="small mb-1"><b>Order ID:</b> #${orderData.id}</p>
-            <p class="small mb-1"><b>Date:</b> ${orderData.order_date_display || orderData.order_date || orderData.created_at || 'N/A'}</p>
+            <p class="small mb-1"><b>Date:</b> ${orderData.order_date_display || formatReceiptDateTime(orderData.order_date || orderData.created_at)}</p>
             <p class="small mb-1"><b>Customer:</b> ${fullName}</p>
             <p class="small mb-1"><b>Contact:</b> ${orderData.contact_number || 'N/A'}</p>
             <p class="small mb-1"><b>Address:</b> ${orderData.full_address || 'N/A'}</p>
@@ -620,7 +621,7 @@ function viewPOSitems(data) {
 
         let soldTo = tx.customer_name || tx.sold_to || tx.customer || 'Walk-in Customer';
         let cashierName = tx.cashier_name || tx.cashier || data.cashier_name || 'Cashier';
-        let transactionDate = data.transaction_date_display || tx.transaction_date || tx.created_at || data.transaction_date || 'N/A';
+        let transactionDate = data.transaction_date_display || formatReceiptDateTime(tx.transaction_date || tx.created_at || data.transaction_date);
 
         let fullReceiptHtml = `
             <div class="text-center mb-2">

@@ -726,6 +726,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['submit_request'])) {
     <link rel="icon" type="image/png" href="../assets/favicon.png?v=20261129">
     <link rel="shortcut icon" type="image/png" href="../assets/favicon.png?v=20261129">
     <link rel="apple-touch-icon" href="../assets/favicon.png?v=20261129">
+    <script src="../assets/js/receipt_datetime.js?v=20261129"></script>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
     <style>
@@ -1066,7 +1067,7 @@ function renderLiveReceiptPreview() {
         </div>
 
         <p class="small mb-1"><b>Order ID:</b> #${currentOrderInfo.id}</p>
-        <p class="small mb-1"><b>Date:</b> ${currentOrderInfo.order_date}</p>
+        <p class="small mb-1"><b>Date:</b> ${formatReceiptDateTime(currentOrderInfo.order_date)}</p>
         <p class="small mb-1"><b>Customer:</b> ${currentOrderInfo.customer_name} ${currentOrderInfo.surname}</p>
         <p class="small mb-1"><b>Contact:</b> ${currentOrderInfo.contact_number}</p>
         <p class="small mb-1"><b>Address:</b> ${currentOrderInfo.full_address}</p>
