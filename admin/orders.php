@@ -189,7 +189,7 @@ if (isset($_POST['send_email_update'])) {
                 <p>Below is your official receipt for this transaction:</p>
                 $receiptHtml
                 <br>
-                <p>We are now preparing your items. We will keep you updated via email!</p>
+                <p>Your order will soon be prepared by our team. You will receive another email notification once the preparation process begins.</p>
                 <br>
                 <h4>Best regards,<br>R. Taipan Construction Supply and Services, OPC</h4>
             </div>
@@ -309,7 +309,16 @@ if (isset($_POST['send_email_update'])) {
             <div style='font-family:Arial,sans-serif; color:#333; line-height:1.6;'>
                 <h3>Hi " . htmlspecialchars($order['fullname']) . ",</h3>
                 <p>Your order <b>#$order_id</b> has been <b style='color:#0d6efd;'>DELIVERED</b>!</p>
-                <p>Please check your items. Kindly log in to your account, visit your <b>My Purchases</b> page, and click the <b>'Order Received'</b> button to confirm that you have safely received your order.</p>
+                <p>Please check your items. Kindly log in to your account on <a href='https://r-taipan.onrender.com'style='color:#0d6efd; font-weight:bold; text-decoration:underline;'> r-taipan.onrender.com</a>, 
+                visit your <b>My Purchases</b> page, and click the <b>'Order Received'</b> button to confirm that you have safely received your order.</p>
+                
+                <div style='background:#fff3cd; padding:12px; border-left:4px solid #ffc107; margin:15px 0;'>
+                <p style='margin:0; font-size:13px; color:#856404;'>
+                    <b>IMPORTANT REMINDER – DAMAGED OR DEFECTIVE ITEMS</b><br>
+                    If you receive an item that is damaged, defective, or has any issues, please click the <b>'Order Received'</b> button on your My Purchases page and submit an <b>Exchange Request</b> for the same item. Please provide the necessary details and upload a photo of the affected item as proof.
+                </p>
+            </div>
+
                 <div style='background:#f8f9fa; padding:12px; border-left:4px solid #0d6efd; margin:15px 0;'>
                     <p style='margin:0; font-size:13px; color:#555;'>
                         <b>Note:</b> If you do not mark this order as received within <b>3 days (72 hours)</b>, the system will automatically mark it as <b>Completed</b>.
@@ -330,13 +339,23 @@ if (isset($_POST['send_email_update'])) {
             </div>
         ";
     } else {
-        $emailBody = "
-            <h3>Hi " . htmlspecialchars($order['fullname']) . ",</h3>
-            <p>Your order <b>#$order_id</b> status has been updated to <b>" . strtoupper($current_status) . "</b>.</p>
-            <br>
-            <h4>Best regards,<br>R. Taipan Construction Supply and Services, OPC</h4>
-        ";
-    }
+    $emailBody = "
+        <h3>Hi " . htmlspecialchars($order['fullname']) . ",</h3>
+        <p>Your order <b>#$order_id</b> status has been updated to <b>" . strtoupper($current_status) . "</b>.</p>
+        <br>
+        <p>We are currently gathering, checking, and organizing the items you ordered to ensure that everything is complete and ready for delivery.</p>
+
+        <br>
+        <hr>
+        <p style='color: #dc3545; font-weight: bold;'>IMPORTANT REMINDER – ORDER CANCELLATION</p>
+        <p style='color: #dc3545;'>
+            Please be advised that order cancellation will no longer be allowed once your order status changes to <b>Out for Delivery</b>. If you wish to cancel your order, please submit a cancellation request while your order is still being prepared, subject to our cancellation policy and approval requirements.
+        </p>
+        <hr>
+
+        <h4>Best regards,<br>R. Taipan Construction Supply and Services, OPC</h4>
+    ";
+}
 
     $sendResult = sendOrderEmail($toEmail, $toName, $subject, $emailBody);
 
