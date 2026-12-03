@@ -154,7 +154,10 @@ body{background:#f4f6f9;overflow:hidden}
 .cart-items table td{vertical-align:middle;font-size:13px;padding:7px 4px}
 .cart-footer{flex-shrink:0;border-top:1px solid #ddd;padding-top:12px}
 .qty-btn{width:28px;height:28px;padding:0;line-height:1}
-.cart-product-name{max-width:130px;word-break:break-word}
+.cart-qty-input{width:52px;height:28px;padding:0 4px;text-align:center;font-weight:700;font-size:13px;border:1px solid #ced4da;border-radius:6px;margin:0 4px;-moz-appearance:textfield;appearance:textfield}
+.cart-qty-input:focus{outline:none;border-color:#0d6efd;box-shadow:0 0 0 2px rgba(13,110,253,.18)}
+.cart-qty-input::-webkit-outer-spin-button,.cart-qty-input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.cart-product-name{max-width:120px;word-break:break-word}
 .checkout-btn,.clear-btn{min-height:42px}
 .empty-cart{text-align:center;color:#999;padding:40px 10px}
 
@@ -228,6 +231,7 @@ border-radius:14px 14px 0 0
 .cart-items table td{font-size:11px;padding:4px 2px}
 .cart-product-name{max-width:95px}
 .qty-btn{width:24px;height:24px;font-size:11px}
+.cart-qty-input{width:42px;height:24px;font-size:11px;margin:0 2px}
 .cart-items .mx-2{margin-left:4px!important;margin-right:4px!important}
 .cart-footer{padding-top:7px}
 .cart-footer h5,.cart-footer h4{font-size:14px;margin-bottom:4px!important}
@@ -576,9 +580,18 @@ renderCart();
 }, { title: 'Clear Cart', confirmText: 'Yes, Clear Cart', variant: 'danger' });
 }
 
+function updateCartTotalsSummary(){
+let total=0;
+cart.forEach(item=>{
+total+=(parseFloat(item.price)||0)*(parseInt(item.qty,10)||0);
+});
+document.getElementById("total").innerText=total.toFixed(2);
+document.getElementById("checkout-btn").disabled=cart.length===0;
+calcChange();
+}
+
 function renderCart(){
 let html="";
-let total=0;
 
 if(cart.length===0){
 
@@ -597,35 +610,48 @@ Cart is empty
 cart.forEach(item=>{
 
 let subtotal=item.price*item.qty;
-total+=subtotal;
 
 html+=`
-<tr>
+<tr data-cart-row="${escapeHtml(String(item.id))}">
 <td class="cart-product-name">
 ${escapeHtml(item.name)}
 </td>
 
 <td class="text-center text-nowrap">
 
+<div class="d-inline-flex align-items-center">
 <button
+type="button"
 class="btn btn-outline-secondary btn-sm qty-btn"
-onclick="updateQty('${item.id}',-1)">
+onclick="updateQty('${escapeHtml(String(item.id))}',-1)">
 −
 </button>
 
-<span class="mx-2 fw-bold">
-${item.qty}
-</span>
+<input
+type="number"
+min="0"
+max="${item.stock_limit}"
+step="1"
+inputmode="numeric"
+class="cart-qty-input"
+value="${item.qty}"
+aria-label="Quantity for ${escapeHtml(item.name)}"
+onfocus="this.select()"
+oninput="previewManualQty('${escapeHtml(String(item.id))}', this)"
+onchange="commitManualQty('${escapeHtml(String(item.id))}', this)"
+onkeydown="if(event.key==='Enter'){event.preventDefault();this.blur();}">
 
 <button
+type="button"
 class="btn btn-outline-secondary btn-sm qty-btn"
-onclick="updateQty('${item.id}',1)">
+onclick="updateQty('${escapeHtml(String(item.id))}',1)">
 +
 </button>
+</div>
 
 </td>
 
-<td class="text-end fw-bold text-nowrap">
+<td class="text-end fw-bold text-nowrap" data-cart-subtotal="${escapeHtml(String(item.id))}">
 ₱${subtotal.toFixed(2)}
 </td>
 
@@ -636,15 +662,68 @@ onclick="updateQty('${item.id}',1)">
 }
 
 document.getElementById("cart-table").innerHTML=html;
-document.getElementById("total").innerText=total.toFixed(2);
-document.getElementById("checkout-btn").disabled=cart.length===0;
+updateCartTotalsSummary();
+}
 
-calcChange();
+function previewManualQty(id,inputEl){
+let item=cart.find(i=>String(i.id)===String(id));
+if(!item||!inputEl)return;
+
+let cleaned=String(inputEl.value||'').replace(/[^0-9]/g,'');
+if(inputEl.value!==cleaned){
+inputEl.value=cleaned;
+}
+if(cleaned===''){
+return;
+}
+
+let qty=parseInt(cleaned,10);
+if(isNaN(qty))return;
+
+if(qty>item.stock_limit){
+qty=item.stock_limit;
+inputEl.value=qty;
+showAppAlert("Maximum available stock reached for this item.", { title: 'Stock Limit Reached', type: 'warning' });
+}
+
+item.qty=qty;
+let row=inputEl.closest('tr');
+let subCell=row?row.querySelector('[data-cart-subtotal]'):null;
+if(subCell){
+subCell.textContent='₱'+(item.price*item.qty).toFixed(2);
+}
+updateCartTotalsSummary();
+}
+
+function commitManualQty(id,inputEl){
+let item=cart.find(i=>String(i.id)===String(id));
+if(!item||!inputEl)return;
+
+let raw=String(inputEl.value||'').trim();
+if(raw===''){
+renderCart();
+return;
+}
+
+let qty=parseInt(raw,10);
+if(isNaN(qty)||qty<=0){
+cart=cart.filter(i=>String(i.id)!==String(id));
+renderCart();
+return;
+}
+
+if(qty>item.stock_limit){
+qty=item.stock_limit;
+showAppAlert("Maximum available stock reached for this item.", { title: 'Stock Limit Reached', type: 'warning' });
+}
+
+item.qty=qty;
+renderCart();
 }
 
 function updateQty(id,delta){
 
-let item=cart.find(i=>i.id===id);
+let item=cart.find(i=>String(i.id)===String(id));
 
 if(!item)return;
 
@@ -656,7 +735,7 @@ showAppAlert("Maximum available stock reached for this item.", { title: 'Stock L
 }
 
 if(item.qty<=0){
-cart=cart.filter(i=>i.id!==id);
+cart=cart.filter(i=>String(i.id)!==String(id));
 }
 
 renderCart();
