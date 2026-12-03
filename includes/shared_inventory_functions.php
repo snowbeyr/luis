@@ -10,6 +10,24 @@ if (!function_exists('ensureSharedInventorySchema')) {
         static $checked = false;
         if ($checked) return;
 
+        if (session_status() === PHP_SESSION_ACTIVE && !empty($_SESSION['shared_inv_schema_verified'])) {
+            $checked = true;
+            return;
+        }
+
+        try {
+            $exists = $pdo->query("SELECT to_regclass('public.shared_inventory_sources')")->fetchColumn();
+            if (!empty($exists)) {
+                $checked = true;
+                if (session_status() === PHP_SESSION_ACTIVE) {
+                    $_SESSION['shared_inv_schema_verified'] = true;
+                }
+                return;
+            }
+        } catch (Exception $e) {
+            // Fall through to CREATE TABLE IF NOT EXISTS
+        }
+
         $sql = "
             CREATE TABLE IF NOT EXISTS shared_inventory_sources (
                 id SERIAL PRIMARY KEY,
@@ -77,6 +95,9 @@ if (!function_exists('ensureSharedInventorySchema')) {
         try {
             $pdo->exec($sql);
             $checked = true;
+            if (session_status() === PHP_SESSION_ACTIVE) {
+                $_SESSION['shared_inv_schema_verified'] = true;
+            }
         } catch (Exception $e) {
             error_log("ensureSharedInventorySchema error: " . $e->getMessage());
         }
@@ -160,26 +181,31 @@ if (!function_exists('syncSharedInventoryVariants')) {
         $stmt->execute([$src_id]);
         $physical_stock = $stmt->fetchColumn();
         if ($physical_stock === false) return false;
-        $physical_stock = (float)$physical_stock;
+        $physical_stock = max(0.0, (float)$physical_stock);
 
-        $stmt_vars = $pdo->prepare("
-            SELECT id, product_id, variant_id, conversion_qty 
-            FROM shared_inventory_variants 
-            WHERE source_id = ?
+        $upVars = $pdo->prepare("
+            UPDATE product_variants pv
+            SET stock = GREATEST(0, FLOOR(? / siv.conversion_qty)::integer)
+            FROM shared_inventory_variants siv
+            WHERE siv.source_id = ?
+              AND siv.variant_id = pv.id
+              AND siv.conversion_qty > 0
+              AND pv.stock IS DISTINCT FROM GREATEST(0, FLOOR(? / siv.conversion_qty)::integer)
         ");
-        $stmt_vars->execute([$src_id]);
-        $variants = $stmt_vars->fetchAll(PDO::FETCH_ASSOC);
+        $upVars->execute([$physical_stock, $src_id, $physical_stock]);
 
-        foreach ($variants as $v) {
-            $sellable = calculateSellableUnits($physical_stock, $v['conversion_qty']);
-            if (!empty($v['variant_id'])) {
-                $up = $pdo->prepare("UPDATE product_variants SET stock = ? WHERE id = ?");
-                $up->execute([$sellable, (int)$v['variant_id']]);
-            } else if (!empty($v['product_id'])) {
-                $up = $pdo->prepare("UPDATE products SET stock = ? WHERE id = ?");
-                $up->execute([$sellable, (int)$v['product_id']]);
-            }
-        }
+        $upProds = $pdo->prepare("
+            UPDATE products p
+            SET stock = GREATEST(0, FLOOR(? / siv.conversion_qty)::integer)
+            FROM shared_inventory_variants siv
+            WHERE siv.source_id = ?
+              AND siv.product_id = p.id
+              AND (siv.variant_id IS NULL OR siv.variant_id = 0)
+              AND siv.conversion_qty > 0
+              AND p.stock IS DISTINCT FROM GREATEST(0, FLOOR(? / siv.conversion_qty)::integer)
+        ");
+        $upProds->execute([$physical_stock, $src_id, $physical_stock]);
+
         return true;
     }
 }

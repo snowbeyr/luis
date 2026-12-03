@@ -481,7 +481,7 @@ if ((($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') && isset($_POST['action'])) 
                 $_SESSION['error_message'] = "Failed to create source: " . $e->getMessage();
             }
         }
-        header("Location: products.php?view=shared_stock");
+        header("Location: " . buildInventoryRedirectUrl(null, 'shared_stock'));
         exit();
     }
 
@@ -509,7 +509,7 @@ if ((($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') && isset($_POST['action'])) 
                 $_SESSION['error_message'] = "Update failed: " . $e->getMessage();
             }
         }
-        header("Location: products.php?view=shared_stock");
+        header("Location: " . buildInventoryRedirectUrl(null, 'shared_stock'));
         exit();
     }
 
@@ -529,7 +529,7 @@ if ((($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') && isset($_POST['action'])) 
                 $_SESSION['error_message'] = $msg;
             }
         }
-        header("Location: products.php?view=shared_stock");
+        header("Location: " . buildInventoryRedirectUrl(null, 'shared_stock'));
         exit();
     }
 
@@ -588,7 +588,7 @@ if ((($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') && isset($_POST['action'])) 
                 }
             }
         }
-        header("Location: products.php?view=shared_stock");
+        header("Location: " . buildInventoryRedirectUrl(null, 'shared_stock'));
         exit();
     }
 
@@ -616,7 +616,7 @@ if ((($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') && isset($_POST['action'])) 
                 $_SESSION['error_message'] = "Failed to disconnect: " . $e->getMessage();
             }
         }
-        header("Location: products.php?view=shared_stock");
+        header("Location: " . buildInventoryRedirectUrl(null, 'shared_stock'));
         exit();
     }
 }
@@ -778,21 +778,21 @@ if ($current_view === 'shared_stock') {
         $links_by_source[$l['source_id']][] = $l;
     }
 
-    // Get unlinked products & variants
+    // Get unlinked products & variants in two single fast queries (eliminates N+1 per-product COUNT loop)
     $unlinked_items = [];
     $stmt_unlinked_prod = $pdo->query("
-        SELECT p.id, p.product_name, p.price, p.stock
+        SELECT p.id, p.product_name, p.price, p.stock,
+               (SELECT COUNT(*) FROM product_variants pv WHERE pv.product_id = p.id) AS var_count
         FROM products p
-        WHERE p.id NOT IN (
-            SELECT product_id FROM shared_inventory_variants WHERE variant_id IS NULL OR variant_id = 0
+        WHERE NOT EXISTS (
+            SELECT 1 FROM shared_inventory_variants siv
+            WHERE siv.product_id = p.id AND (siv.variant_id IS NULL OR siv.variant_id = 0)
         ) AND p.is_archived = 0
         ORDER BY p.product_name ASC
     ");
     $unlinked_prods = $stmt_unlinked_prod->fetchAll(PDO::FETCH_ASSOC);
     foreach ($unlinked_prods as $p) {
-        $stmt_has_var = $pdo->prepare("SELECT COUNT(*) FROM product_variants WHERE product_id = ?");
-        $stmt_has_var->execute([$p['id']]);
-        $var_count = (int)$stmt_has_var->fetchColumn();
+        $var_count = (int)$p['var_count'];
 
         $unlinked_items[] = [
             'type' => 'product',
@@ -805,8 +805,9 @@ if ($current_view === 'shared_stock') {
         SELECT pv.id, pv.product_id, pv.variant_name, pv.price, pv.stock, p.product_name
         FROM product_variants pv
         JOIN products p ON pv.product_id = p.id
-        WHERE pv.id NOT IN (
-            SELECT variant_id FROM shared_inventory_variants WHERE variant_id IS NOT NULL AND variant_id > 0
+        WHERE NOT EXISTS (
+            SELECT 1 FROM shared_inventory_variants siv
+            WHERE siv.variant_id = pv.id
         ) AND p.is_archived = 0 AND pv.is_archived = 0
         ORDER BY pv.variant_name ASC
     ");
@@ -3172,7 +3173,7 @@ if ($current_view === 'shared_stock') {
     <!-- JavaScript Handlers -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script>
-        const existingInventoryItems = <?= json_encode(isset($pdo) ? getAllInventoryItemNamesForValidation($pdo) : [], JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP); ?>;
+        const existingInventoryItems = <?= json_encode(($current_view !== 'shared_stock' && isset($pdo)) ? getAllInventoryItemNamesForValidation($pdo) : [], JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP); ?>;
 
         function normalizeItemNameClient(name) {
             let clean = String(name || '').replace(/\s+/g, ' ').trim();
@@ -3550,6 +3551,72 @@ if ($current_view === 'shared_stock') {
         // --- SHARED STOCK INTERACTIVE VIEW STATE & MODAL HANDLERS ---
         let activeSharedStatusFilter = 'all';
         let activeSharedLayoutMode = 'accordion';
+        let activeSharedSplitSourceId = null;
+
+        function getSharedStateKey() {
+            return 'taipan_shared_state';
+        }
+
+        function saveSharedUiState(extraSourceId = null) {
+            if (!document.getElementById('sharedAccordionView')) return;
+            try {
+                const openIds = [];
+                document.querySelectorAll('#sharedAccordionView .collapse.show').forEach(el => {
+                    const m = el.id.match(/^sharedAccCollapse_(\d+)$/);
+                    if (m) openIds.push(m[1]);
+                });
+                if (extraSourceId) {
+                    const sid = String(extraSourceId);
+                    if (!openIds.includes(sid)) openIds.push(sid);
+                    activeSharedSplitSourceId = sid;
+                }
+                const searchVal = document.getElementById('sharedSourceSearch')?.value || '';
+                const state = {
+                    openIds,
+                    splitSourceId: activeSharedSplitSourceId,
+                    search: searchVal,
+                    statusFilter: activeSharedStatusFilter || 'all',
+                    ts: Date.now()
+                };
+                sessionStorage.setItem(getSharedStateKey(), JSON.stringify(state));
+            } catch (e) {}
+        }
+
+        function restoreSharedUiState() {
+            if (!document.getElementById('sharedAccordionView')) return;
+            try {
+                const raw = sessionStorage.getItem(getSharedStateKey());
+                if (!raw) return;
+                const state = JSON.parse(raw);
+                if (!state || !state.ts || (Date.now() - state.ts) > 1800000) return;
+
+                const searchEl = document.getElementById('sharedSourceSearch');
+                if (searchEl && typeof state.search === 'string') {
+                    searchEl.value = state.search;
+                }
+                if (state.statusFilter) {
+                    activeSharedStatusFilter = state.statusFilter;
+                    document.querySelectorAll('.shared-filter-pill').forEach(btn => {
+                        btn.classList.toggle('active', btn.getAttribute('data-status-filter') === activeSharedStatusFilter);
+                    });
+                }
+                if (Array.isArray(state.openIds)) {
+                    state.openIds.forEach(sid => {
+                        const colEl = document.getElementById('sharedAccCollapse_' + sid);
+                        if (colEl) {
+                            colEl.classList.add('show');
+                            document.querySelectorAll(`[data-bs-target="#sharedAccCollapse_${sid}"]`).forEach(t => {
+                                t.setAttribute('aria-expanded', 'true');
+                            });
+                        }
+                    });
+                }
+                if (state.splitSourceId) {
+                    selectSplitSource(state.splitSourceId);
+                }
+                filterSharedSources();
+            } catch (e) {}
+        }
 
         function toggleSharedRuleBanner(forceState) {
             const banner = document.getElementById('sharedRuleBanner');
@@ -3570,16 +3637,19 @@ if ($current_view === 'shared_stock') {
                 btn.classList.toggle('active', btn.getAttribute('data-status-filter') === activeSharedStatusFilter);
             });
             filterSharedSources();
+            saveSharedUiState();
         }
 
         function selectSplitSource(sourceId) {
             const idStr = String(sourceId);
+            activeSharedSplitSourceId = idStr;
             document.querySelectorAll('#sharedMasterList .shared-master-item').forEach(btn => {
                 btn.classList.toggle('active', btn.getAttribute('data-source-id') === idStr);
             });
             document.querySelectorAll('#sharedDetailContainer .shared-split-pane').forEach(pane => {
                 pane.classList.toggle('d-none', pane.getAttribute('data-source-id') !== idStr);
             });
+            saveSharedUiState();
         }
 
         function applySharedLayoutVisibility(hasVisible) {
@@ -3652,6 +3722,7 @@ if ($current_view === 'shared_stock') {
         }
 
         function openLinkModal(sourceId, sourceName, baseUnit) {
+            saveSharedUiState(sourceId);
             document.getElementById('link_source_id').value = sourceId;
             document.getElementById('link_source_name').textContent = sourceName;
             const searchInput = document.getElementById('modalItemSearch');
@@ -3692,6 +3763,7 @@ if ($current_view === 'shared_stock') {
         }
 
         function openAdjustModal(sourceId, sourceName, currentStock, baseUnit) {
+            saveSharedUiState(sourceId);
             document.getElementById('adjust_source_id').value = sourceId;
             document.getElementById('adjust_source_name').value = sourceName;
             document.getElementById('adjust_current_stock').value = currentStock.toFixed(2);
@@ -3701,6 +3773,7 @@ if ($current_view === 'shared_stock') {
         }
 
         function openEditSourceModal(sourceId, sourceName, baseUnit, lowThreshold, isActive) {
+            saveSharedUiState(sourceId);
             document.getElementById('edit_source_id').value = sourceId;
             document.getElementById('edit_source_name').value = sourceName;
             document.getElementById('edit_base_unit').value = baseUnit;
@@ -3734,6 +3807,17 @@ if ($current_view === 'shared_stock') {
                     if (stored === 'split' || stored === 'accordion') savedLayout = stored;
                 } catch (e) {}
                 setSharedLayoutMode(savedLayout);
+                restoreSharedUiState();
+
+                document.querySelectorAll('#sharedAccordionView .collapse').forEach(colEl => {
+                    colEl.addEventListener('shown.bs.collapse', () => saveSharedUiState());
+                    colEl.addEventListener('hidden.bs.collapse', () => saveSharedUiState());
+                });
+
+                const sharedSearch = document.getElementById('sharedSourceSearch');
+                if (sharedSearch) {
+                    sharedSearch.addEventListener('input', () => saveSharedUiState());
+                }
 
                 document.querySelectorAll('.shared-acc-header[data-bs-toggle="collapse"]').forEach(hdr => {
                     hdr.addEventListener('keydown', function (ev) {
@@ -3751,10 +3835,11 @@ if ($current_view === 'shared_stock') {
         }
 
         (function preserveInventoryFilterAndScroll() {
-            const KEY_Y = 'adminInvScrollY';
-            const KEY_X = 'adminInvScrollX';
-            const KEY_TBL_X = 'adminInvTableScrollX';
-            const KEY_TS = 'adminInvScrollTs';
+            const PAGE_KEY = window.location.pathname + window.location.search;
+            const KEY_Y = 'adminInvScrollY_' + PAGE_KEY;
+            const KEY_X = 'adminInvScrollX_' + PAGE_KEY;
+            const KEY_TBL_X = 'adminInvTableScrollX_' + PAGE_KEY;
+            const KEY_TS = 'adminInvScrollTs_' + PAGE_KEY;
 
             function saveScroll() {
                 try {
@@ -3763,6 +3848,7 @@ if ($current_view === 'shared_stock') {
                     const tblWrap = document.querySelector('.table-card .table-responsive');
                     sessionStorage.setItem(KEY_TBL_X, String(tblWrap ? tblWrap.scrollLeft : 0));
                     sessionStorage.setItem(KEY_TS, String(Date.now()));
+                    saveSharedUiState();
                 } catch (e) {}
             }
 
@@ -3770,25 +3856,20 @@ if ($current_view === 'shared_stock') {
                 try {
                     const rawY = sessionStorage.getItem(KEY_Y);
                     const rawTs = parseInt(sessionStorage.getItem(KEY_TS) || '0', 10);
-                    if (rawY === null || !rawTs || (Date.now() - rawTs) > 30000) return;
+                    if (rawY === null || !rawTs || (Date.now() - rawTs) > 1800000) return;
 
                     const y = parseFloat(rawY) || 0;
                     const x = parseFloat(sessionStorage.getItem(KEY_X) || '0') || 0;
                     const tblX = parseFloat(sessionStorage.getItem(KEY_TBL_X) || '0') || 0;
 
-                    sessionStorage.removeItem(KEY_Y);
-                    sessionStorage.removeItem(KEY_X);
-                    sessionStorage.removeItem(KEY_TBL_X);
-                    sessionStorage.removeItem(KEY_TS);
-
-                    window.scrollTo({ top: y, left: x, behavior: 'instant' });
-                    const tblWrap = document.querySelector('.table-card .table-responsive');
-                    if (tblWrap && tblX > 0) tblWrap.scrollLeft = tblX;
-
-                    requestAnimationFrame(() => {
+                    const applyScroll = () => {
                         window.scrollTo({ top: y, left: x, behavior: 'instant' });
+                        const tblWrap = document.querySelector('.table-card .table-responsive');
                         if (tblWrap && tblX > 0) tblWrap.scrollLeft = tblX;
-                    });
+                    };
+
+                    applyScroll();
+                    requestAnimationFrame(applyScroll);
                 } catch (e) {}
             }
 
@@ -3810,6 +3891,8 @@ if ($current_view === 'shared_stock') {
                     saveScroll();
                 }
             }, true);
+
+            window.addEventListener('pagehide', saveScroll);
 
             if (document.readyState === 'loading') {
                 document.addEventListener('DOMContentLoaded', restoreScroll);
